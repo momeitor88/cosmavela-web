@@ -5,6 +5,9 @@
       "namespace": "android_app",
       "package_name": "com.rkill.cosmavela",
       "sha256_cert_fingerprints": [
+        "44:2E:78:21:45:E3:56:95:24:47:D0:07:A0:9E:73:85:44:20:69:77:5D:9C:CB:9F:2A:08:12:75:69:D1:19:58",
+        "E4:46:48:B8:8A:92:C8:B8:CA:AF:20:1E:16:64:7E:A8:55:1F:5D:62:4C:FC:A9:E5:82:EC:B2:34:56:D0:34:07",
+        "70:4F:E9:79:B2:91:23:ED:3A:64:AA:1E:F0:FC:CD:F7:E2:FA:61:79:E6:84:24:D0:03:C8:BC:10:A6:FD:90:AD",
         "BE:3F:BF:A5:09:66:56:EF:23:45:AF:36:3E:57:E9:61:A9:D2:69:65:5E:CB:28:92:1E:17:47:15:1F:3F:C7:6C"
       ]
     }
