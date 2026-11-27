@@ -1,0 +1,90 @@
+:root {
+  --marfil: #f1ece2;
+  --tinta: #233b4c;
+  --sec: #5b6b74;
+  --rule: #d5cdbd;
+  --serif: "Newsreader", Georgia, serif;
+  --sans: "Figtree", system-ui, sans-serif;
+  --print: "Courier Prime", "Courier New", monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--marfil); color: var(--tinta); }
+
+body {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.page {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 28px max(20px, env(safe-area-inset-left, 0px)) 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.logo {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: .28em;
+  border-bottom: 1.5px solid var(--tinta);
+  padding-bottom: 12px;
+}
+
+.band {
+  background: var(--marfil);
+  border: 1px solid var(--tinta);
+  padding: 18px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transform: rotate(-.7deg);
+  box-shadow: 3px 3px 0 0 rgba(35, 59, 76, .16);
+}
+
+.meta { font-family: var(--sans); font-size: 14px; color: var(--sec); }
+.meta b { color: var(--tinta); font-weight: 700; }
+.who { font-size: 22px; font-weight: 500; line-height: 1.15; }
+.glyphs { font-size: 20px; letter-spacing: .12em; word-break: break-all; }
+
+h1 { font-size: 26px; font-weight: 500; line-height: 1.15; margin: 4px 0 0; }
+
+p { margin: 0; max-width: 60ch; }
+.small { font-size: 16px; color: var(--sec); }
+
+.pa {
+  min-height: 54px;
+  border-radius: 6px;
+  background: var(--tinta);
+  color: var(--marfil);
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.pa:focus-visible, a:focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; }
+
+a { color: var(--tinta); text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+
+footer {
+  margin-top: 18px;
+  border-top: 1px solid var(--rule);
+  padding-top: 12px;
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--sec);
+}
+
+[hidden] { display: none !important; }

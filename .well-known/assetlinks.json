@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.rkill.cosmavela",
+      "sha256_cert_fingerprints": [
+        "BE:3F:BF:A5:09:66:56:EF:23:45:AF:36:3E:57:E9:61:A9:D2:69:65:5E:CB:28:92:1E:17:47:15:1F:3F:C7:6C"
+      ]
+    }
+  }
+]
