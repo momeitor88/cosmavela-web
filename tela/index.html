@@ -33,7 +33,8 @@ button:focus-visible{outline:2px solid #fbeedd;outline-offset:3px}
 #pie span:last-child{flex:none;display:flex;flex-direction:column;gap:8px}
 #voz span{flex:none!important;display:block!important}
 #pie button{pointer-events:auto;font-size:16px;padding:10px 18px}
-#vuelta,#mandar{background:#f7dcc0;color:#1b0b14}
+button:disabled{opacity:.7}
+#vuelta,#mandar,#sigue{background:#f7dcc0;color:#1b0b14}
 #intro{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:11vh 26px max(26px,env(safe-area-inset-bottom));text-align:center;transition:opacity .9s}
 #intro.fuera{opacity:0;pointer-events:none}
 h1{font-weight:400;font-size:clamp(36px,11.4vw,52px);line-height:1.04;color:#fff4e2;max-width:8em;text-wrap:balance;text-shadow:0 0 26px #04121c,0 0 9px #04121ccc,0 2px 3px #04121c}
@@ -45,7 +46,7 @@ h1{font-weight:400;font-size:clamp(36px,11.4vw,52px);line-height:1.04;color:#fff
 </head>
 <body>
 <div id="marco"><canvas id="tela" role="application" aria-label="Una tela con luz detrás. Se dibuja con el dedo."></canvas></div>
-<div id="pie" hidden><p id="voz" aria-live="polite"></p><span><button id="mandar" class="papel" hidden>Mandar el enlace</button><button id="otra" class="papel" hidden>Empezar de nuevo</button><button id="vuelta" class="papel" hidden>Dar la vuelta</button></span></div>
+<div id="pie" hidden><p id="voz" aria-live="polite"></p><span><button id="mandar" class="papel" hidden>Mandar el enlace</button><button id="sigue" class="papel" hidden>Continuar</button><button id="otra" class="papel" hidden>Empezar de nuevo</button><button id="vuelta" class="papel" hidden>Dar la vuelta</button></span></div>
 <section id="intro">
   <h1>Al otro lado de la tela</h1>
   <div><p id="aviso">Para dos teléfonos y dos personas que se oigan.</p>
@@ -110,7 +111,7 @@ const UMBRAL = .135;
 
 // ── Lo que pasa ──────────────────────────────────────────────────────────────────────────────
 // prog: 0 el farol lo ve hoy · 1 lo ve antes · 2 los dos · 3 la polilla · 4 el patio entero
-const E = { ep: 0, prog: 0, tProg: 0, tLuz: [0, 0, 0], tIntento: -9 };
+const E = { ep: 0, sala: 1, prog: 0, tProg: 0, tLuz: [0, 0, 0], tIntento: -9 };
 const VE = [['hoy'], ['antes'], ['hoy', 'antes']];
 let modo = null, yo = 'hoy', hayOtro = false, hubo = false, desde = 0, codigo = null, trazos = [], mitad = { hoy: -99, antes: -99 }, nMitad = 0, contacto = 0, tInicio = ahora();
 let sala = null, buscando = true, miTrazo = null, idTrazo = 0, remoto = { id: null, mitad: 0 };
@@ -124,8 +125,38 @@ function avanza(n) {
   if (n <= 3) setTimeout(() => { suena('prende'); vibra(40) }, 750); else { suena('abre'); vibra([30, 60, 90]) }
   cuenta(); di();
 }
-function reinicia(ep) { E.ep = ep; E.prog = 0; E.tProg = ahora(); trazos = []; miTrazo = null; mitad = { hoy: -99, antes: -99 }; contacto = 0; di() }
-const dibuja = l => E.prog < 3 && VE[E.prog].includes(otroLado(l));
+function reinicia(ep) { E.ep = ep; E.sala = 1; E.prog = 0; E.tProg = ahora(); limpia(); di() }
+function limpia() { trazos = []; miTrazo = null; mitad = { hoy: -99, antes: -99 }; contacto = 0; listo = { yo: 0, el: 0 }; mesas = { hoy: pone('hoy'), antes: pone('antes') }; elegida = -1; luces = { hoy: null, antes: null }; firma = ''; tMal = -99; tLleno = 0; $('sigue').textContent = 'Continuar'; $('sigue').disabled = false }
+function irASala(n) { E.sala = n; E.prog = 0; E.tProg = ahora(); limpia(); lamp.luz = 0; lamp.alba = 0; suena('tela'); vibra(30); cuenta(); di() }
+const dibuja = l => E.sala === 1 && E.prog < 3 && VE[E.prog].includes(otroLado(l));
+
+// ── Sala 2: las parejas ──────────────────────────────────────────────────────────────────────
+// Lo de antes y en qué se convirtió: 0 bellota-árbol · 1 ovillo-jersey · 2 nido-golondrina · 3 oruga-polilla ·
+// 4 tabla y cuerda-columpio · 5 uvas-botella · 6 la carta, que no tiene pareja.
+// Cada uno ve sus cosas solo donde el otro pone la luz. Se comprueba con las seis pinzas llenas a los dos lados.
+const CASA = { antes: [3, 0, 5, 1, 6, 2, 4], hoy: [2, 5, 0, 4, 1, 3] };
+const pinza = j => [[78, 195, 312][j % 3], (j < 3 ? 112 : 244) + (j % 3 === 1 ? 9 : 2)], cuelga = j => { const [x, y] = pinza(j); return [x, y + 53] }, balda = k => k < 4 ? [57 + k * 92, 424] : [100 + (k - 4) * 95, 527];
+const espejo = j => (j < 3 ? 0 : 3) + 2 - j % 3;
+const pone = l => CASA[l].map(k => { const [x, y] = balda(k); return { casa: k, hueco: -1, x, y, nit: 0 } });
+let mesas = { hoy: pone('hoy'), antes: pone('antes') }, elegida = -1, arrastra = null, luces = { hoy: null, antes: null }, firma = '', tLleno = 0, tMal = -99, listo = { yo: 0, el: 0 }, ultimaCosa = -99;
+const sitio = o => o.hueco >= 0 ? cuelga(o.hueco) : balda(o.casa);
+function deja(i, j) {                             // en una pinza (0 a 5) o en la balda (-1); si está ocupada, se cambian
+  const m = mesas[yo], o = m[i], q = m.findIndex((z, k) => k !== i && j >= 0 && z.hueco === j); if (q >= 0) m[q].hueco = o.hueco; o.hueco = j; elegida = -1; ultimaCosa = ahora(); suena(j >= 0 ? 'pinza' : 'roce2'); vibra(12); cuenta();
+}
+function cercana(p, lista, r) { let k = -1, d = r; lista.forEach((q, i) => { const e = Math.hypot(p[0] - q[0], p[1] - q[1]); if (e < d) { d = e; k = i } }); return k }
+function toca2(p) {                               // un toque coge; el siguiente la cuelga o la devuelve
+  const m = mesas[yo], i = cercana(p, m.map(o => [o.x, o.y]), 50), j = cercana(p, [0, 1, 2, 3, 4, 5].map(cuelga), 62);
+  if (elegida >= 0) { if (j >= 0 && m[elegida].hueco !== j) return deja(elegida, j); if (i === elegida) { if (m[i].hueco >= 0) return deja(i, -1); elegida = -1; return } if (p[1] > 372 && m[elegida].hueco >= 0) return deja(elegida, -1) }
+  if (i >= 0) { elegida = i; suena('roce2'); vibra(8) } else elegida = -1;
+}
+function mira2(t) {                               // las doce colgadas: valen todas o no vale ninguna
+  if (E.sala !== 2 || E.prog) return; const h = mesas.hoy, a = mesas.antes, llena = m => new Set(m.map(o => o.hueco).filter(x => x >= 0)).size === 6;
+  if (arrastra || !llena(h) || !llena(a)) { tLleno = 0; return }
+  const f = h.map(o => o.hueco) + '|' + a.map(o => o.hueco); if (f === firma) return; if (!tLleno || f !== mira2.f) { tLleno = t; mira2.f = f; return } if (t - tLleno < 1.1) return;
+  firma = f; if (h.every((o, i) => o.hueco >= 0 && espejo(o.hueco) === a[i].hueco)) junta2(); else { tMal = t; suena('apaga'); suena('tela'); vibra([20, 50, 20]) }
+}
+const PASO = 1.2, FIN2 = .9 + 6 * PASO + .7;
+function junta2() { if (E.prog) return; E.prog = 1; E.tProg = ahora(); elegida = -1; for (let k = 0; k < 6; k++) setTimeout(() => { if (E.sala === 2 && E.prog) { suena('cambia'); vibra(25) } }, 1000 * (.9 + k * PASO)); setTimeout(() => { if (E.sala === 2 && E.prog) suena('abre') }, 1000 * FIN2); cuenta(); di() }
 
 function acaba(z) {                               // se levanta el dedo: el trazo vale o no
   z.fin = ahora();
@@ -147,6 +178,14 @@ let dicho = '', tDicho = 0;
 function texto() {
   if (modo === 'dos' && !hayOtro) return hubo ? ['El otro lado se ha quedado vacío.', 'Espera un momento.'] : ['Al otro lado no hay nadie todavía.', codigo ? 'Mándale el enlace.' : 'Que abra esta misma página.'];
   const t = ahora() - E.tProg;
+  if (listo.yo === E.sala) return ['Listo por este lado.', 'Falta el otro.'];
+  if (E.sala === 2) {
+    if (E.prog) return t < FIN2 ? ['', ''] : yo === 'antes' ? ['Todo lo que has colgado le ha llegado.', 'La carta, no.'] : ['Todo lo tuyo pasó antes por sus manos.', 'Pregúntale qué le queda.'];
+    if (ahora() - tMal < 4.5) return ['Alguna de esas parejas no lo es.', ''];
+    if (elegida >= 0) return ['Toca una pinza para colgarla', 'o vuelve a tocarla para dejarla.'];
+    return t < 11 ? ['Apenas ves lo que tienes.', 'Tu dedo da luz al otro lado.'] : ['Cada cosa tiene su pareja al otro lado.', 'Tócala y cuélgala donde cuelgue la suya.'];
+  }
+  if (listo.el === E.sala) return ['Al otro lado ya quieren seguir.', ''];
   if (E.prog && E.prog < 3 && t < 2.8) return ['Se ha encendido.', ''];
   if (E.prog < 2) return VE[E.prog].includes(yo) ? ['Cuelga un farol apagado, con un signo.', 'La luz la tienen al otro lado: cuéntaselo.'] : ['Al otro lado hay un farol apagado.', 'La luz es tu dedo: pregunta y dibuja.'];
   if (E.prog === 2) return ['El último farol pide dos luces a la vez.', 'Cuenta tu signo y dibuja el suyo.'];
@@ -165,9 +204,21 @@ function di() {
 function cuenta() {
   if (!sala || modo !== 'dos') return;
   const z = trazos.filter(z => z.de === yo).pop();
-  let p = []; if (z) { const q = z.p.length > 150 ? reparte(z.p, 150) : z.p; for (const a of q) p.push(Math.round(a[0]), Math.round(a[1])) }
-  sala.presence({ lado: yo, desde, ep: E.ep, prog: E.prog, mitad: nMitad, trazo: z ? { id: z.id, p, fin: z.fin ? 1 : 0, ok: z.ok ? 1 : 0 } : null }).catch(() => {});
+  let p = []; if (z) { const q = E.sala === 2 ? z.p.slice(-2) : z.p.length > 150 ? reparte(z.p, 150) : z.p; for (const a of q) p.push(Math.round(a[0]), Math.round(a[1])) }
+  sala.presence({ lado: yo, desde, ep: E.ep, sala: E.sala, prog: E.prog, listo: listo.yo, mesa: E.sala === 2 ? mesas[yo].map(o => o.hueco) : null, mitad: nMitad, trazo: z ? { id: z.id, p, fin: z.fin ? 1 : 0, ok: z.ok ? 1 : 0 } : null }).catch(() => {});
+  guarda();
 }
+// Cerrar sin querer no pierde lo hecho: queda en este teléfono, junto al código de la tela.
+let guardado = '';
+function guarda() { if (!codigo) return; const x = JSON.stringify({ ep: E.ep, sala: E.sala, prog: E.prog, yo, mesa: mesas[yo].map(o => o.hueco) }); if (x === guardado) return; guardado = x; try { localStorage.setItem('tela-' + codigo, JSON.stringify({ t: Date.now(), x })) } catch (e) {} }
+function recupera() {
+  try {
+    const g = JSON.parse(localStorage.getItem('tela-' + codigo)); if (!g || Date.now() - g.t > 432e5) return; const v = JSON.parse(g.x); if (v.yo !== 'hoy' && v.yo !== 'antes') return;
+    yo = v.yo; E.ep = +v.ep || 0; if (v.sala === 2) irASala(2); E.prog = entre(+v.prog || 0, 0, E.sala === 1 ? 4 : 1); E.tProg = ahora() - (E.prog ? 20 : 0); E.tLuz = [-99, -99, -99]; if (E.sala === 2) ponMesa(yo, v.mesa);
+  } catch (e) {}
+}
+function ponMesa(l, h) { if (!Array.isArray(h)) return; const visto = new Set(); mesas[l].forEach((o, i) => { const j = Number.isInteger(h[i]) && h[i] >= 0 && h[i] < 6 && !visto.has(h[i]) ? h[i] : -1; visto.add(j); o.hueco = j }) }
+
 function oye({ peers }) {
   if (modo !== 'dos') { $('aviso').textContent = peers.some(p => !p.sameTab && p.presence.lado) ? 'Hay alguien esperando al otro lado.' : 'Para dos teléfonos y dos personas que se oigan.'; return }
   const mia = peers.find(p => p.sameTab), otros = peers.filter(p => !p.sameTab && p.kind === 'viewer' && (p.presence.lado === 'hoy' || p.presence.lado === 'antes'));
@@ -177,21 +228,25 @@ function oye({ peers }) {
   const o = otros.filter(p => p.presence.lado !== yo).sort((a, b) => b.updatedAt - a.updatedAt)[0], habia = hayOtro;
   hayOtro = !!o; hubo = hubo || hayOtro; $('mandar').hidden = !codigo || hayOtro; if (habia !== hayOtro) { di(); if (hayOtro) { suena('roce2'); vibra(20) } }
   if (!o) return;
-  const s = o.presence, ep = +s.ep || 0, prog = entre(+s.prog || 0, 0, 4), z = s.trazo;
+  const s = o.presence, ep = +s.ep || 0, prog = entre(+s.prog || 0, 0, 4), z = s.trazo, su = entre(+s.sala || 1, 1, 2);
   if (ep > E.ep) reinicia(ep);
   if (ep < E.ep) return;
+  if (su > E.sala) irASala(su);
+  listo.el = +s.listo || 0;
   if (z && Array.isArray(z.p) && z.p.length < 400) {
     const id = o.peer + z.id; let m = trazos.find(t => t.id === id);
     if (!m && remoto.id !== id) { m = { id, de: otroLado(yo), p: [], n0: ahora() }; remoto.id = id; trazos.push(m) }
     if (m) {
       const antes = m.p.length; m.p = []; for (let i = 0; i + 1 < z.p.length; i += 2) m.p.push([entre(+z.p[i] || 0, -60, 450), entre(+z.p[i + 1] || 0, -120, 860)]);
-      if (m.p.length > antes) { chispas(m, 2); roza(m) }
+      luces[m.de] = m.p[m.p.length - 1] || null; if (m.p.length > antes) { chispas(m, 2); roza(m) }
       if (z.fin && !m.fin) m.fin = ahora();
-      if (z.ok && !m.ok) { m.ok = ahora(); m.meta = Math.min(E.prog, 2) }
+      if (z.ok && !m.ok && E.sala === 1) { m.ok = ahora(); m.meta = Math.min(E.prog, 2) }
     }
   }
-  if ((+s.mitad || 0) > remoto.mitad) { remoto.mitad = +s.mitad; if (E.prog === 2) { mitad[otroLado(yo)] = ahora(); juntos() } }
-  if (prog > E.prog) avanza(prog);
+  if (su === 2 && E.sala === 2) { ponMesa(otroLado(yo), s.mesa); if (prog && !E.prog) junta2() }
+  if (listo.yo === E.sala && listo.el === E.sala && E.sala < 2) return irASala(E.sala + 1);
+  if ((+s.mitad || 0) > remoto.mitad) { remoto.mitad = +s.mitad; if (E.sala === 1 && E.prog === 2) { mitad[otroLado(yo)] = ahora(); juntos() } }
+  if (su === 1 && E.sala === 1 && prog > E.prog) avanza(prog);
 }
 
 // ── El dedo ──────────────────────────────────────────────────────────────────────────────────
@@ -200,14 +255,20 @@ const punto = e => { const r = lienzo.getBoundingClientRect(); return [(e.client
 lienzo.addEventListener('pointerdown', e => {
   if (!modo || miTrazo) return; e.preventDefault(); try { lienzo.setPointerCapture(e.pointerId) } catch (x) {}
   trazos = trazos.filter(z => z.de !== yo || z.ok);
-  miTrazo = { id: ++idTrazo, de: yo, p: [punto(e)], dedo: e.pointerId, n0: ahora() }; trazos.push(miTrazo); cuenta();
+  miTrazo = { id: ++idTrazo, de: yo, p: [punto(e)], dedo: e.pointerId, n0: ahora(), t0: ahora() }; trazos.push(miTrazo); luces[yo] = miTrazo.p[0];
+  if (E.sala === 2 && !E.prog && elegida >= 0 && cercana(miTrazo.p[0], mesas[yo].map(o => [o.x, o.y]), 46) === elegida) arrastra = { i: elegida, va: false };
+  cuenta();
 });
 lienzo.addEventListener('pointermove', e => {
   if (!miTrazo || miTrazo.dedo !== e.pointerId) return;
   for (const c of (e.getCoalescedEvents ? e.getCoalescedEvents() : [e]).concat(e)) { const q = punto(c), u = miTrazo.p[miTrazo.p.length - 1]; if (Math.hypot(q[0] - u[0], q[1] - u[1]) > 3.2) miTrazo.p.push(q) }
-  chispas(miTrazo, 1); roza(miTrazo); cuenta();
+  const q = miTrazo.p[miTrazo.p.length - 1], q0 = miTrazo.p[0]; luces[yo] = q; if (Math.hypot(q[0] - q0[0], q[1] - q0[1]) > 9) miTrazo.lejos = true;
+  if (arrastra && miTrazo.lejos) arrastra.va = true;
+  chispas(miTrazo, 1); if (E.sala === 1 || !arrastra) roza(miTrazo); cuenta();
 });
-const suelta = e => { if (!miTrazo || miTrazo.dedo !== e.pointerId) return; const z = miTrazo; miTrazo = null; acaba(z); cuenta(); if (modo === 'uno' && z.ok) setTimeout(() => { if (E.prog <= 3) gira() }, 260) };
+const suelta = e => { if (!miTrazo || miTrazo.dedo !== e.pointerId) return; const z = miTrazo; miTrazo = null; acaba(z);
+  if (E.sala === 2 && !E.prog) { const q = z.p[z.p.length - 1], a = arrastra; arrastra = null; if (a && a.va) { const j = cercana([q[0], q[1] - 26], [0, 1, 2, 3, 4, 5].map(cuelga), 70); deja(a.i, j) } else if (!z.lejos && ahora() - z.t0 < .85) toca2(z.p[0]) }
+  cuenta(); if (modo === 'uno' && z.ok && E.sala === 1) setTimeout(() => { if (E.prog <= 3) gira() }, 260) };
 lienzo.addEventListener('pointerup', suelta); lienzo.addEventListener('pointercancel', suelta);
 document.addEventListener('contextmenu', e => e.preventDefault());
 
@@ -218,15 +279,21 @@ function gira() {
   setTimeout(() => { $('marco').classList.remove('gira'); $('vuelta').disabled = false }, 740);
 }
 $('vuelta').onclick = gira;
+$('sigue').onclick = () => { if (modo === 'uno') return irASala(E.sala + 1); listo.yo = E.sala; $('sigue').textContent = 'Esperando'; $('sigue').disabled = true; cuenta(); di(); if (listo.el === E.sala) irASala(E.sala + 1) };
 $('otra').onclick = () => { reinicia(E.ep + 1); cuenta(); suena('tela') };
 function entra(m) {
   modo = m; desde = Date.now(); E.tProg = ahora(); sonido(); $('intro').classList.add('fuera'); $('pie').hidden = false; $('vuelta').hidden = m !== 'uno';
-  if (m === 'uno') yo = 'hoy'; else { if (sala) { const o = sala.peers().find(p => !p.sameTab && p.presence.lado); if (o) yo = otroLado(o.presence.lado); cuenta(); oye({ peers: sala.peers() }) } }
+  if (m === 'uno') yo = 'hoy'; else { if (codigo) recupera(); if (sala) { const o = sala.peers().find(p => !p.sameTab && p.presence.lado); if (o) { if (yo === o.presence.lado && E.sala === 2) mesas = { hoy: pone('hoy'), antes: pone('antes') }; yo = otroLado(o.presence.lado) } cuenta(); oye({ peers: sala.peers() }) } }
+  if (SERVIDOR && E.sala === 1 && !E.prog && !hayOtro && new URLSearchParams(location.search).get('sala') === '2') irASala(2);   // atajo de prueba, solo en la web
   di();
 }
+let intentos = 0;
 $('dos').onclick = () => {
   if (SERVIDOR && !sala) { codigo = Array.from(crypto.getRandomValues(new Uint8Array(8)), n => 'abcdefghjkmnpqrstuvwxyz23456789'[n % 31]).join(''); history.replaceState(null, '', '#' + codigo); conecta(); manda(); entra('dos'); $('mandar').hidden = false; return }
   if (!sala) { $('aviso').textContent = buscando ? 'Buscando el otro lado. Prueba en unos segundos.' : 'Aquí no hay conexión: hay que entrar en Claude y con invitación. El enlace público no conecta.'; return }
+  // antes de entrar hay que saber quién está: se espera a llevar un momento conectado
+  if (sala.asentada && !sala.asentada() && (intentos = intentos + 1) < 24) { $('aviso').textContent = 'Entrando…'; $('dos').disabled = true; setTimeout(() => { $('dos').disabled = false; $('dos').click() }, 300); return }
+  intentos = 0;
   if (new Set(sala.peers().filter(p => !p.sameTab).map(p => p.presence.lado).filter(Boolean)).size > 1) { $('aviso').textContent = 'En esta tela ya hay dos personas.'; return }
   entra('dos'); if (codigo && !hayOtro) $('mandar').hidden = false;
 };
@@ -248,7 +315,7 @@ if (SERVIDOR) {                                   // en la web, cada pareja tien
 // Se manda siempre el estado entero, como mucho 12 veces por segundo, y nada se guarda en el servidor.
 function salaPropia(cod) {
   const peer = Array.from(crypto.getRandomValues(new Uint8Array(8)), n => n.toString(16).padStart(2, '0')).join(''), T = 'realtime:tela-' + cod, P = new Map();
-  let w = null, dentro = false, ref = 0, jr = '', mia = {}, oyente = null, espera = 0, ultimo = 0, cita = 0, latido = 0;
+  let w = null, dentro = false, ref = 0, jr = '', mia = {}, oyente = null, espera = 0, ultimo = 0, cita = 0, latido = 0, tDentro = Infinity;
   const lista = () => [{ peer, sameTab: true, kind: 'viewer', presence: mia, updatedAt: 0 }, ...P.values()], di = () => oyente && oyente({ peers: lista() });
   const pon = (topic, event, payload) => { if (w && w.readyState === 1) w.send(JSON.stringify({ topic, event, payload, ref: String(++ref), join_ref: jr })) };
   const envia = extra => { clearTimeout(cita); cita = 0; if (!dentro) return; ultimo = performance.now(); pon(T, 'broadcast', { type: 'broadcast', event: 'e', payload: { peer, p: mia, ...extra } }) };
@@ -258,7 +325,7 @@ function salaPropia(cod) {
     w.onmessage = e => {
       let m; try { m = JSON.parse(e.data) } catch (x) { return }
       if (m.topic !== T) return;
-      if (m.event === 'phx_reply' && m.ref === jr) { if (m.payload && m.payload.status === 'ok') { dentro = true; espera = 0; envia({ hola: 1 }) } else yo.close() }
+      if (m.event === 'phx_reply' && m.ref === jr) { if (m.payload && m.payload.status === 'ok') { dentro = true; espera = 0; tDentro = performance.now(); envia({ hola: 1 }) } else yo.close() }
       else if (m.event === 'phx_error' || m.event === 'phx_close') yo.close();
       else if (m.event === 'broadcast') {
         const d = m.payload && m.payload.payload; if (!d || typeof d.peer !== 'string' || d.peer === peer || !d.p || typeof d.p !== 'object') return;
@@ -272,7 +339,7 @@ function salaPropia(cod) {
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { abre(); envia({ hola: 1 }) } });
   addEventListener('pagehide', () => envia({ adios: 1 })); addEventListener('pageshow', e => { if (e.persisted) { abre(); envia({ hola: 1 }) } });
   abre();
-  return { peers: lista, onPeers: f => { oyente = f; setTimeout(di, 0) }, presence: async p => { mia = { ...mia, ...p }; if (!cita) cita = setTimeout(envia, Math.max(0, 80 - (performance.now() - ultimo))) } };
+  return { peers: lista, asentada: () => performance.now() - tDentro > 1200, onPeers: f => { oyente = f; setTimeout(di, 0) }, presence: async p => { mia = { ...mia, ...p }; if (!cita) cita = setTimeout(envia, Math.max(0, 80 - (performance.now() - ultimo))) } };
 }
 
 // ── El sonido: solo lo que pasa ──────────────────────────────────────────────────────────────
@@ -298,6 +365,8 @@ function suena(q) {
   if (q === 'prende') { soplo(t, .9, 240, 1500, .5); const o = ac.createOscillator(), g = ac.createGain(); o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(52, t + .4); g.gain.setValueAtTime(.22, t); g.gain.exponentialRampToValueAtTime(.0001, t + .5); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .55); for (let i = 0; i < 9; i++) soplo(t + .2 + Math.random() * 1.1, .035, 3200, 4200, .12, 3) }
   if (q === 'apaga') { soplo(t, .4, 1300, 260, .2) }
   if (q === 'tela') { soplo(t, .34, 300, 1100, .4); soplo(t + .3, .36, 900, 240, .32) }
+  if (q === 'pinza') { soplo(t, .05, 2600, 1500, .4, 2); soplo(t + .05, .16, 700, 400, .16) }
+  if (q === 'cambia') { soplo(t, 1, 320, 2100, .3); for (let i = 0; i < 6; i++) soplo(t + .25 + i * .09, .05, 1800 + i * 260, 2600 + i * 260, .1, 4) }
   if (q === 'roce2') soplo(t, .5, 500, 1200, .14);
   if (q === 'abre') { soplo(t, 2.2, 180, 1300, .5); soplo(t + .5, 2.4, 120, 520, .4) }
 }
@@ -360,6 +429,53 @@ function patio(lado) {
   for (const [q, y] of [[cerca, SUELO - 46], [lejos, 586]]) { q.globalCompositeOperation = 'destination-out'; const d = q.createLinearGradient(-MX + 6, 0, -MX + 74, 0); d.addColorStop(0, '#000'); d.addColorStop(1, 'rgba(0,0,0,0)'); q.fillStyle = d; q.fillRect(-MX, -MY, 80, MY + y) }
   return { cerca: difumina(cerca, 1.1), lejos: difumina(lejos, 3.4) };
 }
+function tendedero(lado) {                                          // el mismo patio, por el tendedero: dos cuerdas y dos baldas
+  const hoy = lado === 'hoy', cerca = hoja(TW, TH, 1.25), lejos = hoja(TW, TH, .8); let r = azar(41); for (const g of [cerca, lejos]) g.translate(MX, MY);
+  let g = lejos; g.fillRect(-MX, 588, TW, 300); g.globalAlpha = .55;
+  if (hoy) { huso(g, -34, 640, 30, -22, 300, 19); huso(g, -22, 300, 19, -40, 60, 12); rama(g, azar(29), -22, 300, -1.25, 104, 9, 4, 11); rama(g, azar(6), -34, 110, -1.0, 80, 7, 4, 11) } else rama(g, azar(5), -6, 560, -1.5, 46, 3, 2, 12);
+  g.beginPath(); g.moveTo(352, 900); g.lineTo(352, 300); g.lineTo(340, 302); g.lineTo(420, 236); g.lineTo(540, 236); g.lineTo(540, 900); g.fill(); g.globalAlpha = 1;
+  g = cerca; huso(g, 6, 620, 5, 8, 86, 4); huso(g, 384, 620, 5, 381, 86, 4); g.lineWidth = 2.2;
+  for (const y of [112, 244]) { g.beginPath(); g.moveTo(7, y - 8); g.quadraticCurveTo(195, y + 26, 382, y - 8); g.stroke() }
+  for (let j = 0; j < 6; j++) { const [x, y] = pinza(j); g.save(); g.translate(x, y); g.rotate((r() - .5) * .2); g.fillRect(-4.2, -9, 3.6, 21); g.fillRect(.6, -9, 3.6, 21); g.fillRect(-4.2, -2, 8.4, 4); g.restore() }
+  g.lineWidth = 5; for (const y of [467, 570]) { g.beginPath(); g.moveTo(4, y + r() * 2); g.lineTo(386, y + r() * 2); g.stroke() } g.lineWidth = 3; for (const y of [467, 570]) for (const [x, d] of [[8, 1], [382, -1]]) { g.beginPath(); g.moveTo(x, y + 20); g.lineTo(x + d * 20, y); g.stroke() }
+  g.beginPath(); g.moveTo(-MX, 900); g.lineTo(-MX, SUELO); for (let x = -MX; x <= 540; x += 18) g.lineTo(x, SUELO + Math.sin(x * .05) * 2 + r() * 3); g.lineTo(540, 900); g.fill();
+  const n = hoy ? 130 : 46, alto = hoy ? 24 : 10; for (let i = 0; i < n; i++) { const x = -MX + r() * TW, h = alto * (.35 + r() * .9), v = (r() - .5) * h * .8; g.beginPath(); g.moveTo(x - 1.7, SUELO + 5); g.quadraticCurveTo(x, SUELO - h * .6, x + v, SUELO - h); g.quadraticCurveTo(x + 2, SUELO - h * .5, x + 2, SUELO + 5); g.fill() }
+  return { cerca: difumina(cerca, 1.1), lejos: difumina(lejos, 4.4) };
+}
+// Las siluetas de la sala 2, como papel calado, en una caja de -50 a 50.
+const corta = (g, f) => { g.save(); g.globalCompositeOperation = 'destination-out'; f(); g.restore() }, traza = (g, w, d) => { g.lineWidth = w; g.stroke(new Path2D(d)) }, llena = (g, d) => g.fill(new Path2D(d)), bola = (g, x, y, r) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill() };
+const COSAS = {
+  antes: [
+    g => { llena(g, 'M-23-4C-25 22-9 38 0 47C9 38 25 22 23-4Z'); corta(g, () => traza(g, 7, 'M-32-3Q0 9 32-3')); llena(g, 'M-31-5C-31-33 31-33 31-5Q0 5-31-5Z'); huso(g, 0, -24, 3.4, 7, -43, 2.8); llena(g, 'M7-41C20-52 40-46 47-31C31-27 14-29 7-41Z'); corta(g, () => { traza(g, 2.4, 'M12-40Q26-39 39-33'); for (const d of ['M-22-9L-12-22', 'M-10-5L2-25', 'M3-3L15-23', 'M15-5L24-17', 'M22-9L12-22', 'M10-5L-2-25', 'M-3-3L-15-23']) traza(g, 2, d); traza(g, 2.8, 'M-12 6Q-13 22-4 33') }) },
+    g => { traza(g, 4.4, 'M-39-41L27 40M39-41L-27 40'); bola(g, -40, -42, 6); bola(g, 40, -42, 6); corta(g, () => bola(g, 0, 9, 35)); bola(g, 0, 9, 32); corta(g, () => { for (const d of ['M-29 1Q0-17 25-10', 'M-31 13Q2-8 30 4', 'M-27 26Q4 4 31 15', 'M-17 36Q6 20 27 26']) traza(g, 2.5, d); traza(g, 2.5, 'M-10-20Q-1 1-15 34') }); traza(g, 3.6, 'M20 34Q31 49 40 41Q47 33 48 45') },
+    g => { const r = azar(12); for (const [x, y, a] of [[-19, -8, -.35], [18, -7, .3], [0, -15, .05]]) { corta(g, () => { g.beginPath(); g.ellipse(x, y, 16.5, 21.5, a, 0, 7); g.fill() }); g.beginPath(); g.ellipse(x, y, 14, 19, a, 0, 7); g.fill() } corta(g, () => { for (const [x, y] of [[-24, -14], [-17, -6], [23, -13], [17, -5], [-4, -24], [5, -18], [-1, -11]]) bola(g, x, y, 1.9); traza(g, 8, 'M-46 4Q0 14 46 4') });
+      llena(g, 'M-46 5Q0 15 46 5Q42 46 0 47Q-42 46-46 5Z'); for (let i = 0; i < 20; i++) { const x = -42 + i * 4.3, a = -.5 + r() * 1 + (x > 0 ? 0 : Math.PI); huso(g, x, 9 + r() * 7, 1.9, x + Math.cos(a) * 13, 7 + Math.sin(a) * 9 - r() * 4, 1.2) }
+      corta(g, () => { for (const d of ['M-38 17L-12 27', 'M-30 15L-34 27', 'M-20 18L4 22', 'M12 19L36 16', 'M20 25L38 24', 'M-28 34L-4 30', 'M2 29L26 34', 'M-14 41L12 37', 'M14 28L6 42', 'M-18 28L-10 38']) traza(g, 2.2, d) }) },
+    g => { traza(g, 4.4, 'M-49 34Q-8 40 48 20'); llena(g, 'M10 31C16 6 36 2 49 8C46 26 28 38 10 31Z'); corta(g, () => { bola(g, 41, 5, 7); bola(g, 31, 4, 6); traza(g, 2.2, 'M15 29Q28 24 38 16') }); const p = [[-38, 25], [-30, 12], [-21, -1], [-10, -10], [2, -10], [11, 0], [15, 13]]; for (const [x, y] of p) { corta(g, () => bola(g, x, y, 11.5)); bola(g, x, y, 9.8) } corta(g, () => bola(g, 19, 21, 12)); bola(g, 19, 21, 10.6); traza(g, 2.4, 'M24 13Q30 4 27-3M28 17Q38 11 39 4'); corta(g, () => { bola(g, 23, 21, 2.2); for (const [x, y] of p) bola(g, x, y, 2) }) },
+    g => { g.save(); g.rotate(-.05); g.beginPath(); g.rect(-48, 21, 96, 15); g.fill(); corta(g, () => { bola(g, -38, 28.5, 4); bola(g, 38, 28.5, 4); traza(g, 2, 'M-26 26H4M-10 31H26') }); g.restore(); for (const [y, w] of [[10, 27], [1, 26], [-8, 27], [-17, 25]]) { corta(g, () => { g.lineWidth = 11; g.beginPath(); g.ellipse(0, y, w, 8, 0, 0, 7); g.stroke() }); g.lineWidth = 6.4; g.beginPath(); g.ellipse(0, y, w, 8, 0, 0, 7); g.stroke() } corta(g, () => { for (let i = 0; i < 9; i++) for (const y of [18, 9, 0, -9]) traza(g, 1.8, `M${-24 + i * 6} ${y - 3}l3.4 6`) }); traza(g, 5, 'M25-17Q42-20 41-2Q40 10 47 15'); traza(g, 2, 'M46 14L50 20M46 14L45 22') },
+    g => { const p = [[-25, -11], [-8, -13], [9, -13], [25, -10], [-17, 3], [0, 2], [17, 3], [-9, 17], [9, 17], [0, 31], [1, 43]]; traza(g, 4.6, 'M0-14Q2-32-7-45'); llena(g, 'M0-23C8-45 24-37 28-45C32-37 47-38 43-26C46-18 32-14 27-17C18-12 6-14 0-23Z'); corta(g, () => traza(g, 2.2, 'M6-24Q22-30 36-29')); for (const [i, q] of p.entries()) { const k = i === 10 ? 6 : 9.4; corta(g, () => bola(g, q[0], q[1], k + 2)); bola(g, q[0], q[1], k); corta(g, () => bola(g, q[0] - 3, q[1] - 3, 1.8)) } },
+    g => { g.save(); g.rotate(-.07); g.beginPath(); g.rect(-45, -27, 90, 58); g.fill(); corta(g, () => { traza(g, 3, 'M-46-28L0 9L46-28'); traza(g, 2.4, 'M-46 32L-13 1M46 32L13 1'); bola(g, 0, 7, 13) }); bola(g, 0, 7, 10); corta(g, () => traza(g, 2.4, 'M-4 3L4 11M4 3L-4 11')); g.restore() }
+  ],
+  hoy: [
+    g => { huso(g, 0, 46, 8, 1, 10, 5); huso(g, -15, 48, 3, 0, 36, 5); huso(g, 15, 48, 3, 0, 36, 5); const r = azar(23); for (const [a, l] of [[-2.5, 17], [-1.95, 20], [-1.5, 22], [-1.05, 20], [-.55, 17]]) rama(g, r, 1, 13, a, l, 3.2, 2, 11) },
+    g => { llena(g, 'M-15-41Q0-29 15-41L31-33L49 15L34 22L25 0V43H-25V0L-34 22L-49 15L-31-33Z'); corta(g, () => { traza(g, 2.6, 'M-15-37Q0-24 15-37'); traza(g, 3, 'M-24 0l8-9l8 9l8-9l8 9l8-9l8 9'); traza(g, 2.4, 'M-24 9H24M-24-14H24'); for (let x = -20; x < 25; x += 6.6) traza(g, 2.2, `M${x} 33V42`); traza(g, 2.4, 'M-45 9L-31 15M45 9L31 15'); for (const x of [-16, -5, 6, 17]) bola(g, x, 20, 2.3) }) },
+    g => { llena(g, 'M49-15Q38-25 27-19Q19-17 13-12Q6-37-21-49Q-9-28-9-7Q-25 5-49 6L-31 12L-47 28Q-20 24-4 11Q-7 31-27 47Q9 37 21 6Q36 3 40-10Z'); corta(g, () => { bola(g, 34, -15, 2.5); for (const d of ['M-12-39Q0-22 3-5', 'M-3-31Q7-18 8-5', 'M-17 39Q2 26 6 10', 'M-7 36Q11 23 13 9']) traza(g, 2.2, d); traza(g, 2.4, 'M24-10Q31-4 38-8') }) },
+    g => { for (const m of [-1, 1]) { g.save(); g.scale(m, 1); llena(g, 'M3-15C15-39 39-43 49-37C50-20 40-3 21 3L3 1Z'); llena(g, 'M3 0C24-1 38 9 35 24C31 40 16 41 11 29C8 21 5 12 3 6Z'); corta(g, () => { g.lineWidth = 2.6; g.beginPath(); g.arc(30, -22, 6.6, 0, 7); g.stroke(); bola(g, 30, -22, 2); bola(g, 22, 19, 4); traza(g, 2, 'M8-12Q24-31 43-34M9-5Q26-9 38-14M9 6Q18 12 21 30') }); g.restore() } corta(g, () => { g.beginPath(); g.ellipse(0, 1, 6.4, 25, 0, 0, 7); g.fill() }); g.beginPath(); g.ellipse(0, 2, 4.6, 23, 0, 0, 7); g.fill(); bola(g, 0, -20, 5.4); traza(g, 2.6, 'M-2-24Q-7-39-19-45M2-24Q7-39 19-45'); corta(g, () => traza(g, 1.8, 'M-5 6H5M-5 13H5')) },
+    g => { traza(g, 3.6, 'M-27-50Q-29-6-31 32M27-50Q29-10 29 22'); g.save(); g.translate(-1, 29); g.rotate(-.16); g.beginPath(); g.rect(-39, -5, 78, 11); g.fill(); corta(g, () => traza(g, 2, 'M-25-1H2M-8 2H24')); g.restore(); bola(g, -31, 40, 4.4); bola(g, 30, 31, 4.4); traza(g, 2.2, 'M-31 40L-35 49M-31 40L-28 49M30 31L27 40M30 31L34 40') },
+    g => { llena(g, 'M-29 47Q-34 47-34 41V1C-34-11-24-13-24-24V-42H-11V-24C-11-13-1-11-1 1V41Q-1 47-6 47Z'); corta(g, () => { traza(g, 2.4, 'M-25-34H-10'); g.beginPath(); g.rect(-30, 7, 25, 22); g.fill() }); for (const [x, y] of [[-22, 14], [-17.5, 14], [-13, 14], [-19.7, 18.4], [-15.2, 18.4], [-17.5, 23]]) bola(g, x, y, 2.3); llena(g, 'M8-6H42C43 12 36 20 28 21V41L39 47H11L22 41V21C14 20 7 12 8-6Z'); corta(g, () => traza(g, 2.4, 'M12 2H38')) }
+  ]
+};
+function distancia(d, n) {                                          // distancia al cuadrado, por filas y columnas (Felzenszwalb)
+  const f = new Float64Array(n), v = new Int32Array(n), z = new Float64Array(n + 1), pasa = (o, p) => { for (let i = 0; i < n; i++) f[i] = d[o + i * p]; let k = 0; v[0] = 0; z[0] = -1e20; z[1] = 1e20; for (let q = 1; q < n; q++) { let s; do { s = (f[q] + q * q - f[v[k]] - v[k] * v[k]) / (2 * q - 2 * v[k]) } while (s <= z[k] && --k > -1); k++; v[k] = q; z[k] = s; z[k + 1] = 1e20 } k = 0; for (let q = 0; q < n; q++) { while (z[k + 1] < q) k++; d[o + q * p] = (q - v[k]) * (q - v[k]) + f[v[k]] } };
+  for (let i = 0; i < n; i++) pasa(i, n); for (let i = 0; i < n; i++) pasa(i * n, 1); return d;
+}
+const CL = 160, CA = 120;                                           // celda del atlas y lo que abarca. R: antes · G: hoy
+const atlas = new Uint8Array(CL * 4 * CL * 2 * 4).fill(0); let hechas = 0;
+function silueta(k) {                                               // una por cuadro, para que no se note
+  const canal = k % 2, i = k >> 1, pinta = COSAS[canal ? 'hoy' : 'antes'][i] || COSAS.antes[6], n = CL * 2, g = hoja(n, n, 1); g.translate(n / 2, n / 2); g.scale(n / CA, n / CA); pinta(g);
+  const a = g.getImageData(0, 0, n, n).data, den = new Float64Array(n * n), fue = new Float64Array(n * n); for (let q = 0; q < n * n; q++) { const v = a[q * 4 + 3] > 127; den[q] = v ? 1e9 : 0; fue[q] = v ? 0 : 1e9 } distancia(den, n); distancia(fue, n);
+  for (let y = 0; y < CL; y++) for (let x = 0; x < CL; x++) { const q = (y * 2) * n + x * 2, u = (Math.sqrt(den[q]) - Math.sqrt(fue[q])) * CA / n; atlas[(((i >> 2) * CL + y) * CL * 4 + (i % 4) * CL + x) * 4 + canal] = entre(Math.round(127.5 + u * 255 / 40), 0, 255) }
+}
 const FL = 256;                                                     // cada farol, 256 px: R sombra, G signo, B papel encendido
 function faroles() {
   const c = document.createElement('canvas'); c.width = FL * 3; c.height = FL; const F = c.getContext('2d'), pinta = (canal, hace) => { const h = hoja(FL * 3, FL, 1); hace(h); h.globalCompositeOperation = 'source-in'; h.fillStyle = canal; h.fillRect(0, 0, FL * 3, FL); F.globalCompositeOperation = 'lighter'; F.drawImage(h.canvas, 0, 0) };
@@ -388,7 +504,7 @@ function hilo() {                                                   // el lino: 
 // ── La tela ──────────────────────────────────────────────────────────────────────────────────
 const VERT = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
 const FRAG = `precision highp float;
-uniform vec2 uRes,uLamp;uniform vec3 uVista,c0,c1,c2,c3,uOtra,uMia,uToque;uniform float uT,uLuz,uAlba;uniform vec4 uF[3];uniform vec2 uG[3];uniform vec4 uMano;
+uniform vec2 uRes,uLamp;uniform vec3 uVista,c0,c1,c2,c3,uOtra,uMia,uToque;uniform float uT,uLuz,uAlba;uniform vec4 uF[3];uniform vec2 uG[3];uniform vec4 uMano;uniform vec4 uO[7];uniform vec4 uP[7];uniform sampler2D tCosas;uniform float uAncho;
 uniform sampler2D tCerca,tLejos,tHilo,tRastro,tFarol,tMano;
 float h(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
 // Los pliegues son senos y no ruido por celdas: en algún teléfono el ruido salta de una celda a otra y deja rayas.
@@ -398,9 +514,12 @@ void main(){
   vec2 px=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y),p=(px-uVista.xy)/uVista.z;
   float pl=pliegue(p),dx=pliegue(p+vec2(7.,0.))-pl;
   vec2 q=p+vec2(dx*22.,(pl-.5)*5.),d=q-uLamp;float r=length(d*vec2(1.,.84));
-  float luz=uLuz*(.95*exp(-r*r/13000.)+.68*exp(-r*r/90000.)+.13)+uAlba*.16;
+  float luz=uLuz*(.95*exp(-r*r/13000.)+.68*uAncho*exp(-r*r/90000.)+.13)+uAlba*.16;
   float s=max(texture2D(tCerca,E(uLamp+d/1.055)).r*.97,texture2D(tLejos,E(uLamp+d/1.17)).r*.66);
   if(uMano.z>.01){vec2 m=(q-uMano.xy)/uMano.w;m=vec2(m.x+96.,m.y+16.)/vec2(300.,640.);if(m.x>0.&&m.x<1.&&m.y>0.&&m.y<1.)s=max(s,texture2D(tMano,m).a*.93*uMano.z);}
+  for(int i=0;i<7;i++){float ve=uP[i].w;if(ve<.01)continue;vec2 v=uLamp+d/1.05-uO[i].xy;float a=uO[i].w;v=vec2(v.x*cos(a)+v.y*sin(a),-v.x*sin(a)+v.y*cos(a))/uO[i].z;
+    if(abs(v.x)<59.&&abs(v.y)<59.){float k=uP[i].x;vec2 t=texture2D(tCosas,(v/120.+.5+vec2(mod(k,4.),floor(k/4.)))/vec2(4.,2.)).rg;float D=(mix(t.r,t.g,uP[i].z)-.5)*40.;D=mix(27.-length(v*vec2(.92,1.)),D,clamp((ve-.36)/.6,0.,1.));s=max(s,ve*smoothstep(-uP[i].y,uP[i].y,D-uP[i].y*.25));}}
+  // a oscuras todas las cosas son la misma mancha: la forma solo sale con la luz del otro
   float em=0.,cl=0.,pa=0.,ha=0.;
   for(int i=0;i<3;i++){float ve=uG[i].y;if(ve<.01)continue;vec2 v=q-uF[i].xy;float a=uG[i].x,k=abs(uF[i].z),l=uF[i].w;v=vec2(v.x*cos(a)+v.y*sin(a),-v.x*sin(a)+v.y*cos(a))/k;v.x*=sign(uF[i].z);
     float cuerda=(1.-smoothstep(.5,1.3,abs(v.x)*k))*step(v.y,-100.);s=max(s,cuerda*.8*ve);
@@ -420,18 +539,18 @@ void main(){
 const gl = lienzo.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' });
 const U = {}, tex = {}, lados = {}; let prog;
 function sube(nombre, fuente, repite) {
-  const t = tex[nombre] || (tex[nombre] = gl.createTexture()); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, fuente);
+  const t = tex[nombre] || (tex[nombre] = gl.createTexture()); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); if (nombre === 'cosas') { gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, CL * 4, CL * 2, 0, gl.RGBA, gl.UNSIGNED_BYTE, atlas) } else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, fuente);
   const m = repite ? gl.REPEAT : gl.CLAMP_TO_EDGE; gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, m); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, m); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); return t;
 }
 function monta() {
   const s = (t, c) => { const o = gl.createShader(t); gl.shaderSource(o, c); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(o)); return o };
   prog = gl.createProgram(); gl.attachShader(prog, s(gl.VERTEX_SHADER, VERT)); gl.attachShader(prog, s(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(prog); gl.useProgram(prog);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); const a = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-  for (const n of ['uRes', 'uLamp', 'uVista', 'c0', 'c1', 'c2', 'c3', 'uOtra', 'uMia', 'uToque', 'uT', 'uLuz', 'uAlba', 'uMano', 'tCerca', 'tLejos', 'tHilo', 'tRastro', 'tFarol', 'tMano']) U[n] = gl.getUniformLocation(prog, n);
-  U.uF = gl.getUniformLocation(prog, 'uF[0]'); U.uG = gl.getUniformLocation(prog, 'uG[0]');
+  for (const n of ['uRes', 'uLamp', 'uVista', 'c0', 'c1', 'c2', 'c3', 'uOtra', 'uMia', 'uToque', 'uT', 'uLuz', 'uAlba', 'uMano', 'uAncho', 'tCosas', 'tCerca', 'tLejos', 'tHilo', 'tRastro', 'tFarol', 'tMano']) U[n] = gl.getUniformLocation(prog, n);
+  U.uF = gl.getUniformLocation(prog, 'uF[0]'); U.uG = gl.getUniformLocation(prog, 'uG[0]'); U.uO = gl.getUniformLocation(prog, 'uO[0]'); U.uP = gl.getUniformLocation(prog, 'uP[0]');
   for (const l of ['hoy', 'antes']) { const q = patio(l); sube(l + 'C', q.cerca); sube(l + 'L', q.lejos) }
-  sube('hilo', hilo(), true); sube('farol', faroles()); sube('mano', mano());
-  ['tCerca', 'tLejos', 'tHilo', 'tRastro', 'tFarol', 'tMano'].forEach((n, i) => gl.uniform1i(U[n], i));
+  sube('cosas'); sube('hilo', hilo(), true); sube('farol', faroles()); sube('mano', mano());
+  ['tCerca', 'tLejos', 'tHilo', 'tRastro', 'tFarol', 'tMano', 'tCosas'].forEach((n, i) => gl.uniform1i(U[n], i));
 }
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
 const PIEL = {
@@ -458,6 +577,7 @@ function polilla(t, v) {                                            // cruza de 
 function dibujaRastro(v, t, dt, pol) {
   const g = R; g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, g.canvas.width, g.canvas.height); g.setTransform(RK, 0, 0, RK, 30 * RK, 90 * RK); g.globalCompositeOperation = 'lighter'; g.lineCap = g.lineJoin = 'round';
   const X = (z, x) => z.de === v ? x : ANCHO - x;
+  if (E.sala === 2) return rastro2(g, v, t, dt);
   trazos = trazos.filter(z => !(z.fin && t - z.fin > (z.ok ? (z.meta === 2 ? 42 : 3) : modo === 'uno' ? 9 : 4)) && !(z.meta === 2 && E.prog > 2 && t - E.tProg > 2.2));
   for (const z of trazos) {
     let q = z.p.map(a => [X(z, a[0]), a[1]]), f = 1; const c = z.de === v ? 'g' : 'r';
@@ -479,6 +599,31 @@ function dibujaRastro(v, t, dt, pol) {
     if (Math.random() < .5) brasas.push({ de: Math.random() < .5 ? v : otroLado(v), x: Math.random() < 2 ? pol.x : 0, y: pol.y + 10, vx: (Math.random() - .5) * 20, vy: 0, n: t, v: 1.2 });
   }
 }
+const halo = (g, x, y, r, c, a) => { const d = g.createRadialGradient(x, y, 0, x, y, r); d.addColorStop(0, `rgba(${c},${a})`); d.addColorStop(.25, `rgba(${c},${a * .4})`); d.addColorStop(1, `rgba(${c},0)`); g.fillStyle = d; g.fillRect(x - r, y - r, r * 2, r * 2) };
+function vuelan(g, v, t, dt) { for (let i = brasas.length - 1; i >= 0; i--) { const b = brasas[i], u = (t - b.n) / b.v; if (u > 1) { brasas.splice(i, 1); continue } b.x += b.vx * dt; b.y += b.vy * dt; b.vy += 46 * dt; b.vx += Math.sin(t * 5 + i) * 30 * dt; const a = (1 - u) * .9, x = b.de === v ? b.x : ANCHO - b.x; g.fillStyle = b.de === v ? `rgba(0,255,160,${a})` : `rgba(255,0,160,${a})`; g.beginPath(); g.arc(x, b.y, 1.5 * (1 - u * .5), 0, 7); g.fill() } }
+function rastro2(g, v, t, dt) {
+  trazos = trazos.filter(z => !z.fin || t - z.fin < .3);
+  if (miTrazo) { const q = miTrazo.p[miTrazo.p.length - 1]; halo(g, q[0], q[1], 52, '0,255,120', .8) }
+  if (!E.prog) {
+    for (const o of mesas[otroLado(v)]) if (o.hueco >= 0) { const [x, y] = pinza(espejo(o.hueco)); halo(g, x, y - 3, 15 + 2 * Math.sin(t * 2 + x), '255,0,120', .85) }   // en esta pinza ya cuelga algo suyo
+    if (elegida >= 0) for (let j = 0; j < 6; j++) if (!mesas[v].some(o => o.hueco === j)) { const [x, y] = cuelga(j); halo(g, x, y, 30 + 5 * Math.sin(t * 4 + j), '0,255,0', .3) }
+    if (elegida >= 0) { const o = mesas[v][elegida]; halo(g, o.x, o.y, 78, '0,255,0', .34) }
+  } else { const k = Math.floor((t - E.tProg - .9) / PASO); if (k >= 0 && k < 6 && brasas.length < 110) { const [x, y] = cuelga(v === 'antes' ? k : espejo(k)); for (let i = 0; i < 2; i++) brasas.push({ de: Math.random() < .5 ? v : otroLado(v), x: x + (Math.random() - .5) * 60, y: y + (Math.random() - .5) * 60, vx: (Math.random() - .5) * 50, vy: -30 * Math.random(), n: t, v: .8 + Math.random() }); const b = brasas; for (let i = b.length - 2; i < b.length; i++) if (b[i] && b[i].de !== v) b[i].x = ANCHO - b[i].x } }
+  vuelan(g, v, t, dt);
+}
+function ponCosas(v, t, dt) {                                       // sitio, nitidez y forma de cada cosa mía
+  const O = new Float32Array(28), Q = new Float32Array(28), tP = t - E.tProg, su = luces[otroLado(v)], viva = su && (modo === 'uno' || trazos.some(z => z.de !== v && !z.fin));
+  mesas[v].forEach((o, i) => {
+    let [x, y] = sitio(o), k = o.hueco >= 0 ? .86 : .8, a = o.hueco >= 0 ? Math.sin(t * 1.3 + i * 1.7) * .05 : 0, m = v === 'hoy' ? 1 : 0;
+    if (arrastra && arrastra.va && arrastra.i === i && miTrazo) { const q = miTrazo.p[miTrazo.p.length - 1]; x = q[0]; y = q[1] - 26; k = .92 } else if (elegida === i) { y -= 7 + Math.sin(t * 5) * 2.5; k += .06 }
+    const e = 1 - Math.exp(-dt * (arrastra && arrastra.i === i ? 26 : 9)); o.x = mezcla(o.x, x, e); o.y = mezcla(o.y, y, e);
+    const u = t - tMal; if (u < 1.1) a += Math.sin(u * 34 + i) * .16 * (1 - u / 1.1);
+    let nit = viva ? Math.exp(-(((ANCHO - su[0]) - o.x) ** 2 + (su[1] - o.y) ** 2) / 7600) : 0;
+    if (E.prog) { const w = o.hueco >= 0 ? tP - .9 - (v === 'antes' ? o.hueco : espejo(o.hueco)) * PASO : tP - FIN2; nit = suave(w / .4 + .6); if (o.hueco >= 0) m = v === 'antes' ? suave(w / .95) : w < 0 ? 1 : w < .32 ? 1 - suave(w / .32) : suave((w - .32) / .8); const pega = Math.exp(-((w - .45) ** 2) * 9); k *= 1 + .22 * pega }
+    o.nit = mezcla(o.nit, nit, 1 - Math.exp(-dt * 9)); O.set([o.x, o.y, k, a], i * 4); Q.set([i, mezcla(15, 1.1, suave(o.nit * 1.25)), m, mezcla(.36, .97, suave(o.nit * 1.45 - .1))], i * 4);
+  });
+  return [O, Q];
+}
 const hueco = (i, v) => { const x = [80, 310, 195][i]; return [v === 'hoy' ? x : ANCHO - x, i === 2 ? 98 : 116] };
 function ponFaroles(v, t) {
   const F = [], G = [];
@@ -488,6 +633,7 @@ function ponFaroles(v, t) {
       const u = t - E.tLuz[i]; l = suave(u / .5) * (1 + .5 * Math.exp(-entre(u, 0, 9) * 3) * Math.sin(u * 30) * (u > 0 ? 1 : 0)) * (.93 + .05 * Math.sin(t * 7 + i * 3) + .03 * Math.sin(t * 13.7 + i));
       if (ve) { const s = suave((u - 1.1) / 1.5); x = mezcla(x, hx, s); y = mezcla(y, hy, s); k = mezcla(1, .34, s) } else { x = hx; y = hy; k = .34; vis = suave(u / .6) } a *= 1.6;
     } else if (i === E.prog && ve && modo && (modo === 'uno' || hayOtro)) { const u = t - E.tProg - (i ? 2.4 : .6), s = entre(u / 1.7, 0, 1), e = s >= 1 ? 1 : 1 - Math.pow(2, -9 * s) * Math.cos(s * 9); y = mezcla(-190, 262, e); a += Math.exp(-Math.max(u, 0) * .9) * Math.sin(u * 3.2) * .13; vis = u > 0 ? 1 : 0 } else vis = 0;
+    if (E.sala !== 1) vis = 0;
     F.push(x, y, ve ? k : -k, l); G.push(a, vis);   // el farol del otro se ve por detrás: el signo, del revés
   }
   return [new Float32Array(F), new Float32Array(G)];
@@ -501,21 +647,27 @@ function cuadro() {
   requestAnimationFrame(cuadro); const t = ahora(), dt = Math.min(.05, t - ult), real = t - ult; ult = t; if (document.hidden) return;
   // si el teléfono no llega, se dibuja con menos puntos
   if (t - tInicio > 2) { lento = lento * .96 + (real > .03 ? .04 : 0); if (lento > .6 && calidad > .5) { calidad *= .8; lento = 0; mide() } }
-  const v = yo, tP = t - E.tProg, pol = E.prog >= 3 ? polilla(tP, v) : null;
-  const suyo = trazos.filter(z => z.de !== v && z.p.length && !z.ok && (!z.fin || (modo === 'uno' && t - z.fin < 6))).pop(), fin = suyo && suyo.p[suyo.p.length - 1];
+  const v = yo, tP = t - E.tProg, dosS = E.sala === 2, pol = !dosS && E.prog >= 3 ? polilla(tP, v) : null;
+  if (hechas < 14 && t - tInicio > 1.2) { silueta(hechas++); if (hechas === 14) sube('cosas', null) } else if (hechas < 16 && t - tInicio > 1.2) { const l = hechas++ === 14 ? 'hoy' : 'antes', q = tendedero(l); sube(l + 'C2', q.cerca); sube(l + 'L2', q.lejos) }
+  mira2(t);
+  let suyo = trazos.filter(z => z.de !== v && z.p.length && !z.ok && (!z.fin || (modo === 'uno' && t - z.fin < 6))).pop(), fin = suyo && suyo.p[suyo.p.length - 1], ancho = 1;
+  if (dosS && modo === 'uno') { fin = luces[otroLado(v)]; suyo = { fin: 1 } }
   let mx = 195 + Math.sin(t * .31) * 58, my = 240 + Math.cos(t * .23) * 34, ml = [.62, .72, .82, .5, .95][E.prog], k = 1.6;
+  if (dosS) { ml = .6; ancho = .5; my = 380 + Math.cos(t * .23) * 60 }
   if (!modo) { ml = .95; my = 210 } else if (modo === 'dos' && !hayOtro) ml = .42;
-  if (pol) { mx = pol.x; my = pol.y; ml = E.prog === 4 ? 1.05 : .95; k = 9 } if (fin) { mx = ANCHO - fin[0]; my = fin[1]; ml = 1.12; k = 10 }
+  if (pol) { mx = pol.x; my = pol.y; ml = E.prog === 4 ? 1.05 : .95; k = 9 } if (fin) { mx = ANCHO - fin[0]; my = fin[1]; ml = dosS ? 1.25 : 1.12; k = 10; if (dosS) ancho = .22 }
+  if (dosS && E.prog) { const j = Math.floor((tP - .9) / PASO); ancho = tP > FIN2 ? .7 : .25; ml = tP > FIN2 ? .95 : 1.15; k = 6; if (tP < .9) ml = .2; else if (j < 6) [mx, my] = cuelga(v === 'antes' ? j : espejo(j)); else { [mx, my] = balda(CASA.antes[6]); if (v === 'hoy') mx = ANCHO - mx } }
   const e = 1 - Math.exp(-dt * k); lamp.x = mezcla(lamp.x, mx, e); lamp.y = mezcla(lamp.y, my, e); lamp.luz = mezcla(lamp.luz, ml * (1 + .025 * Math.sin(t * 11) + .02 * Math.sin(t * 17.3)), 1 - Math.exp(-dt * 3));
-  lamp.alba = mezcla(lamp.alba, E.prog === 4 ? 1 : 0, 1 - Math.exp(-dt * .8));
-  if (fin) { const q = 1 - Math.exp(-dt * 16); if (lamp.mano < .05) { lamp.mx = mx; lamp.my = my } lamp.mx = mezcla(lamp.mx, mx, q); lamp.my = mezcla(lamp.my, my, q) } lamp.mano = mezcla(lamp.mano, fin && !suyo.fin ? 1 : 0, 1 - Math.exp(-dt * 7));
+  lamp.ancho = mezcla(lamp.ancho === undefined ? 1 : lamp.ancho, ancho, 1 - Math.exp(-dt * 4)); lamp.alba = mezcla(lamp.alba, dosS ? (E.prog && tP > FIN2 ? .9 : 0) : E.prog === 4 ? 1 : 0, 1 - Math.exp(-dt * .8));
+  if (fin) { const q = 1 - Math.exp(-dt * 16); if (lamp.mano < .05) { lamp.mx = mx; lamp.my = my } lamp.mx = mezcla(lamp.mx, mx, q); lamp.my = mezcla(lamp.my, my, q) } lamp.mano = mezcla(lamp.mano, fin && !suyo.fin && !(dosS && E.prog) ? (dosS ? .2 : 1) : 0, 1 - Math.exp(-dt * 7));
   // los dos dedos se encuentran
-  let toque = 0; if (E.prog === 3 && tP > 9 && miTrazo) { const a = miTrazo.p[miTrazo.p.length - 1], d = modo === 'uno' ? 0 : fin && !suyo.fin ? Math.hypot(a[0] - (ANCHO - fin[0]), a[1] - fin[1]) : 999; toque = d < 60 ? 1 : d < 200 ? .3 * (1 - (d - 60) / 140) : 0; lamp.tx = a[0]; lamp.ty = a[1]; if (d < 60) { contacto += dt / 1.3; if (contacto > 1) avanza(4) } else contacto = Math.max(0, contacto - dt) }
+  let toque = 0; if (!dosS && E.prog === 3 && tP > 9 && miTrazo) { const a = miTrazo.p[miTrazo.p.length - 1], d = modo === 'uno' ? 0 : fin && !suyo.fin ? Math.hypot(a[0] - (ANCHO - fin[0]), a[1] - fin[1]) : 999; toque = d < 60 ? 1 : d < 200 ? .3 * (1 - (d - 60) / 140) : 0; lamp.tx = a[0]; lamp.ty = a[1]; if (d < 60) { contacto += dt / 1.3; if (contacto > 1) avanza(4) } else contacto = Math.max(0, contacto - dt) }
   lamp.toque = mezcla(lamp.toque, toque * (.5 + contacto), 1 - Math.exp(-dt * 6));
-  if (E.prog) di(); $('otra').hidden = !(E.prog === 4 && tP > 7);
+  if (E.prog || dosS || listo.el) di(); $('sigue').hidden = !(!dosS && E.prog === 4 && tP > 7); $('otra').hidden = !(dosS && E.prog && tP > FIN2 + 7);
   dibujaRastro(v, t, dt, pol); const [F, G] = ponFaroles(v, t), piel = PIEL[v];
   gl.viewport(0, 0, W, H); const pon = (i, x) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, x) };
-  gl.activeTexture(gl.TEXTURE3); sube('rastro', R.canvas); pon(0, tex[v + 'C']); pon(1, tex[v + 'L']); pon(2, tex.hilo); pon(3, tex.rastro); pon(4, tex.farol); pon(5, tex.mano);
+  gl.activeTexture(gl.TEXTURE3); sube('rastro', R.canvas); const n = dosS && hechas > 15 ? '2' : ''; pon(0, tex[v + 'C' + n]); pon(1, tex[v + 'L' + n]); pon(2, tex.hilo); pon(3, tex.rastro); pon(4, tex.farol); pon(5, tex.mano); pon(6, tex.cosas);
+  { const [O, Q] = dosS && hechas > 13 ? ponCosas(v, t, dt) : [new Float32Array(28), new Float32Array(28)]; gl.uniform4fv(U.uO, O); gl.uniform4fv(U.uP, Q) } gl.uniform1f(U.uAncho, lamp.ancho);
   gl.uniform2f(U.uRes, W, H); gl.uniform3f(U.uVista, vista.x * vista.dpr, vista.y * vista.dpr, vista.s * vista.dpr); gl.uniform2f(U.uLamp, lamp.x, lamp.y); gl.uniform1f(U.uT, t); gl.uniform1f(U.uLuz, lamp.luz); gl.uniform1f(U.uAlba, lamp.alba);
   piel.c.forEach((c, i) => gl.uniform3fv(U['c' + i], c)); gl.uniform3fv(U.uMia, piel.luz); gl.uniform3fv(U.uOtra, PIEL[otroLado(v)].luz); gl.uniform3f(U.uToque, lamp.tx || 195, lamp.ty || 300, lamp.toque);
   gl.uniform4fv(U.uF, F); gl.uniform2fv(U.uG, G); gl.uniform4f(U.uMano, lamp.mx, lamp.my, lamp.mano, .92); gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -523,7 +675,7 @@ function cuadro() {
 if (!gl) $('aviso').textContent = 'Este teléfono no puede dibujar la tela.'; else { monta(); mide(); cuadro() }
 
 // Para el recorrido automático.
-window.TELA = { E, SIGNOS, UMBRAL, parecido, reparte, avanza, estado: () => ({ prog: E.prog, yo, hayOtro, modo, trazos: trazos.length, d: trazos.map(z => z.d) }) };
+window.TELA = { E, COSAS, SIGNOS, UMBRAL, parecido, reparte, avanza, ir: irASala, balda, cuelga, espejo, CASA, estado: () => ({ sala: E.sala, prog: E.prog, mesas: { hoy: mesas.hoy.map(o => o.hueco), antes: mesas.antes.map(o => o.hueco) }, elegida, yo, hayOtro, modo, trazos: trazos.length, d: trazos.map(z => z.d) }) };
 }
 </script>
 </body>
