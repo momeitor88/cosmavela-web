@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Al otro lado de la tela</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Una aventura para dos teléfonos. Cada persona está a un lado de la misma tela.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Al otro lado de la tela">
+<meta property="og:description" content="Alguien te espera al otro lado. Entra con el sonido puesto.">
+<meta property="og:image" content="https://cosmavela.es/tela/tela.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07101a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306121d'/%3E%3Cpath d='M12 6h8c9 4 9 16 0 20h-8C3 22 3 10 12 6z' fill='%23ff9650'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<style>
+@font-face{font-family:Rosarivo;src:url(data:font/woff2;base64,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) format('woff2')}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;background:#07101a;color:#fbeedd;font:17px/1.35 Rosarivo,Georgia,serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none;overscroll-behavior:none}
+#marco{position:fixed;inset:0;perspective:1100px;background:#050a11}
+#tela{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#marco.gira #tela{animation:gira .72s cubic-bezier(.6,0,.3,1)}
+@keyframes gira{0%{transform:rotateY(0)}49.9%{transform:rotateY(89deg) scale(.93)}50%{transform:rotateY(-89deg) scale(.93)}100%{transform:rotateY(0)}}
+#pie{position:fixed;left:0;right:0;bottom:0;padding:0 22px max(16px,env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:14px;pointer-events:none;max-width:560px;margin:auto}
+#voz{flex:1;font-size:min(17px,4.25vw);min-height:46px;display:flex;flex-direction:column;justify-content:flex-end;transition:opacity .5s;text-wrap:balance;text-shadow:0 1px 8px #000}
+#voz.fuera{opacity:0}
+button{font:inherit;color:#fbeedd;border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:2px solid #fbeedd;outline-offset:3px}
+.papel{position:relative;min-height:52px;padding:12px 24px;background:#32162a;clip-path:polygon(2% 9%,31% 3%,66% 7%,99% 0,97% 48%,100% 93%,70% 97%,37% 93%,1% 100%,3% 52%)}
+#pie span:last-child{flex:none;display:flex;flex-direction:column;gap:8px}
+#voz span{flex:none!important;display:block!important}
+#pie button{pointer-events:auto;font-size:16px;padding:10px 18px}
+#vuelta,#mandar{background:#f7dcc0;color:#1b0b14}
+#intro{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:11vh 26px max(26px,env(safe-area-inset-bottom));text-align:center;transition:opacity .9s}
+#intro.fuera{opacity:0;pointer-events:none}
+h1{font-weight:400;font-size:clamp(36px,11.4vw,52px);line-height:1.04;color:#fff4e2;max-width:8em;text-wrap:balance;text-shadow:0 0 26px #04121c,0 0 9px #04121ccc,0 2px 3px #04121c}
+#intro div{display:flex;flex-direction:column;gap:12px;align-items:stretch;width:min(320px,100%)}
+#intro p{text-wrap:balance;font-size:16px;min-height:44px;display:flex;align-items:flex-end;justify-content:center;text-shadow:0 1px 8px #000}
+#intro .papel{font-size:18px}
+#intro .luz{background:#f7dcc0;color:#1b0b14}
+</style>
+</head>
+<body>
+<div id="marco"><canvas id="tela" role="application" aria-label="Una tela con luz detrás. Se dibuja con el dedo."></canvas></div>
+<div id="pie" hidden><p id="voz" aria-live="polite"></p><span><button id="mandar" class="papel" hidden>Mandar el enlace</button><button id="otra" class="papel" hidden>Empezar de nuevo</button><button id="vuelta" class="papel" hidden>Dar la vuelta</button></span></div>
+<section id="intro">
+  <h1>Al otro lado de la tela</h1>
+  <div><p id="aviso">Para dos teléfonos y dos personas que se oigan.</p>
+  <button id="dos" class="papel luz">Entrar con otra persona</button>
+  <button id="uno" class="papel">Probar con un solo teléfono</button></div>
+</section>
+<script>
+{
+'use strict';
+const SERVIDOR = {"url": "wss://ncatqdhlogxlghvexbzb.supabase.co/realtime/v1/websocket", "clave": "sb_publishable_A7wlv0TU8WAaZrw4NnlbTA_0FXT6ZuJ"};                                       // solo en la web: null en el jugable, que no pide nada a la red
+const $ = i => document.getElementById(i);
+const ANCHO = 390, ALTO = 720, SUELO = 604;
+const ahora = () => performance.now() / 1000;
+const mezcla = (a, b, t) => a + (b - a) * t, entre = (v, a, b) => Math.max(a, Math.min(b, v));
+const suave = t => { t = entre(t, 0, 1); return t * t * (3 - 2 * t) };
+const otroLado = l => l === 'hoy' ? 'antes' : 'hoy';
+
+// ── Los signos, tal como se ven en el farol. Quien los dibuja está detrás: le salen del revés. ──
+function curva(puntos, n) {                       // Catmull-Rom por los puntos dados, repartida por igual
+  const P = [puntos[0], ...puntos, puntos[puntos.length - 1]], r = [];
+  for (let i = 1; i < P.length - 2; i++) for (let k = 0; k < 14; k++) {
+    const t = k / 14, [a, b, c, d] = [P[i - 1], P[i], P[i + 1], P[i + 2]];
+    r.push([0, 1].map(j => .5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t * t + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t * t * t)));
+  }
+  r.push(puntos[puntos.length - 1]);
+  return reparte(r, n);
+}
+function reparte(p, n) {
+  const L = [0]; for (let i = 1; i < p.length; i++) L.push(L[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]));
+  const r = [], T = L[L.length - 1] || 1; let j = 1;
+  for (let i = 0; i < n; i++) {
+    const s = T * i / (n - 1); while (j < p.length - 1 && L[j] < s) j++;
+    const t = entre((s - L[j - 1]) / ((L[j] - L[j - 1]) || 1), 0, 1);
+    r.push([mezcla(p[j - 1][0], p[j][0], t), mezcla(p[j - 1][1], p[j][1], t)]);
+  }
+  return r;
+}
+const N = 48;
+const SIGNOS = [
+  curva([[-.32, -.95], [-.34, -.3], [-.3, .38], [.02, .86], [.46, .74], [.6, .3], [.3, .08]], N),          // el anzuelo
+  reparte([[-.62, -.82], [.58, -.82], [-.52, .16], [.62, .16], [.62, .88]], N),                              // el rayo
+  curva([[-.42, -.5], [.12, -.94], [.6, -.72], [.5, -.2], [-.06, .02], [.46, .22], [.5, .7], [.04, .94], [-.4, .68]], N)  // el ala
+];
+function parecido(p, signo) {                     // 0 es idéntico; no importa el sitio, el tamaño ni por qué punta se empieza
+  const norma = q => {
+    const xs = q.map(a => a[0]), ys = q.map(a => a[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), k = Math.max(x1 - x0, y1 - y0) || 1;
+    const cx = q.reduce((s, a) => s + a[0], 0) / q.length, cy = q.reduce((s, a) => s + a[1], 0) / q.length;
+    return q.map(a => [(a[0] - cx) / k, (a[1] - cy) / k]);
+  };
+  const a = norma(reparte(p, N)), b = norma(signo); let mejor = 9;
+  for (let g = -18; g <= 18; g += 6) {
+    const c = Math.cos(g * Math.PI / 180), s = Math.sin(g * Math.PI / 180); let d = 0, e = 0;
+    for (let i = 0; i < N; i++) {
+      const x = a[i][0] * c - a[i][1] * s, y = a[i][0] * s + a[i][1] * c, r = b[N - 1 - i];
+      d += Math.hypot(x - b[i][0], y - b[i][1]); e += Math.hypot(x - r[0], y - r[1]);
+    }
+    mejor = Math.min(mejor, d / N, e / N);
+  }
+  return mejor;
+}
+const UMBRAL = .135;
+
+// ── Lo que pasa ──────────────────────────────────────────────────────────────────────────────
+// prog: 0 el farol lo ve hoy · 1 lo ve antes · 2 los dos · 3 la polilla · 4 el patio entero
+const E = { ep: 0, prog: 0, tProg: 0, tLuz: [0, 0, 0], tIntento: -9 };
+const VE = [['hoy'], ['antes'], ['hoy', 'antes']];
+let modo = null, yo = 'hoy', hayOtro = false, hubo = false, desde = 0, codigo = null, trazos = [], mitad = { hoy: -99, antes: -99 }, nMitad = 0, contacto = 0, tInicio = ahora();
+let sala = null, buscando = true, miTrazo = null, idTrazo = 0, remoto = { id: null, mitad: 0 };
+const brasas = [];
+
+function avanza(n) {
+  if (n <= E.prog) return;
+  const t = ahora();
+  for (let i = E.prog; i < Math.min(n, 3); i++) E.tLuz[i] = t + .75;
+  E.prog = n; E.tProg = t; mitad = { hoy: -99, antes: -99 }; contacto = 0;
+  if (n <= 3) setTimeout(() => { suena('prende'); vibra(40) }, 750); else { suena('abre'); vibra([30, 60, 90]) }
+  cuenta(); di();
+}
+function reinicia(ep) { E.ep = ep; E.prog = 0; E.tProg = ahora(); trazos = []; miTrazo = null; mitad = { hoy: -99, antes: -99 }; contacto = 0; di() }
+const dibuja = l => E.prog < 3 && VE[E.prog].includes(otroLado(l));
+
+function acaba(z) {                               // se levanta el dedo: el trazo vale o no
+  z.fin = ahora();
+  if (!dibuja(z.de)) return;
+  const largo = z.p.reduce((s, q, i) => i ? s + Math.hypot(q[0] - z.p[i - 1][0], q[1] - z.p[i - 1][1]) : 0, 0);
+  if (z.p.length < 6 || largo < 90) return;
+  z.d = parecido(z.p.map(q => [ANCHO - q[0], q[1]]), SIGNOS[E.prog]);
+  if (z.d > UMBRAL) { suena('apaga'); return }
+  z.ok = ahora(); z.meta = E.prog;
+  if (E.prog < 2) avanza(E.prog + 1); else { mitad[z.de] = ahora(); nMitad++; suena('roce2'); juntos() }
+}
+function juntos() {
+  const plazo = modo === 'uno' ? 40 : 9;
+  if (E.prog === 2 && ahora() - mitad.hoy < plazo && ahora() - mitad.antes < plazo) avanza(3);
+}
+
+// ── Lo que se dice ───────────────────────────────────────────────────────────────────────────
+let dicho = '', tDicho = 0;
+function texto() {
+  if (modo === 'dos' && !hayOtro) return hubo ? ['El otro lado se ha quedado vacío.', 'Espera un momento.'] : ['Al otro lado no hay nadie todavía.', codigo ? 'Mándale el enlace.' : 'Que abra esta misma página.'];
+  const t = ahora() - E.tProg;
+  if (E.prog && E.prog < 3 && t < 2.8) return ['Se ha encendido.', ''];
+  if (E.prog < 2) return VE[E.prog].includes(yo) ? ['Cuelga un farol apagado, con un signo.', 'La luz la tienen al otro lado: cuéntaselo.'] : ['Al otro lado hay un farol apagado.', 'La luz es tu dedo: pregunta y dibuja.'];
+  if (E.prog === 2) return ['El último farol pide dos luces a la vez.', 'Cuenta tu signo y dibuja el suyo.'];
+  if (E.prog === 3) return t < 9 ? ['La habéis hecho entre los dos.', ''] : modo === 'uno' ? ['Pon un dedo en la tela', 'y no lo levantes.'] : ['Pon un dedo en la tela.', 'Busca el suyo.'];
+  return ['Ya se ve el patio entero.', 'Contaos cómo es el árbol.'];
+}
+function di() {
+  if (!modo) return;
+  const [a, b] = texto(), s = a + '|' + b; if (s === dicho) return; dicho = s;
+  const v = $('voz'); v.classList.add('fuera');
+  clearTimeout(tDicho); tDicho = setTimeout(() => { v.textContent = ''; for (const x of [a, b]) if (x) { const e = document.createElement('span'); e.textContent = x; v.append(e) } v.classList.remove('fuera') }, 480);
+}
+
+// ── El otro teléfono ─────────────────────────────────────────────────────────────────────────
+// Todo va en la presencia: siempre el estado entero, así que perder un envío no rompe nada.
+function cuenta() {
+  if (!sala || modo !== 'dos') return;
+  const z = trazos.filter(z => z.de === yo).pop();
+  let p = []; if (z) { const q = z.p.length > 150 ? reparte(z.p, 150) : z.p; for (const a of q) p.push(Math.round(a[0]), Math.round(a[1])) }
+  sala.presence({ lado: yo, desde, ep: E.ep, prog: E.prog, mitad: nMitad, trazo: z ? { id: z.id, p, fin: z.fin ? 1 : 0, ok: z.ok ? 1 : 0 } : null }).catch(() => {});
+}
+function oye({ peers }) {
+  if (modo !== 'dos') { $('aviso').textContent = peers.some(p => !p.sameTab && p.presence.lado) ? 'Hay alguien esperando al otro lado.' : 'Para dos teléfonos y dos personas que se oigan.'; return }
+  const mia = peers.find(p => p.sameTab), otros = peers.filter(p => !p.sameTab && p.kind === 'viewer' && (p.presence.lado === 'hoy' || p.presence.lado === 'antes'));
+  // si los dos han entrado por el mismo lado, se cambia uno solo: el que llegó después
+  const e = otros[0], suyoT = e ? +e.presence.desde || 0 : 0;
+  if (mia && otros.length === 1 && e.presence.lado === yo && (suyoT < desde || (suyoT === desde && e.peer < mia.peer))) { yo = otroLado(yo); trazos = []; dicho = ''; cuenta() }
+  const o = otros.filter(p => p.presence.lado !== yo).sort((a, b) => b.updatedAt - a.updatedAt)[0], habia = hayOtro;
+  hayOtro = !!o; hubo = hubo || hayOtro; $('mandar').hidden = !codigo || hayOtro; if (habia !== hayOtro) { di(); if (hayOtro) { suena('roce2'); vibra(20) } }
+  if (!o) return;
+  const s = o.presence, ep = +s.ep || 0, prog = entre(+s.prog || 0, 0, 4), z = s.trazo;
+  if (ep > E.ep) reinicia(ep);
+  if (ep < E.ep) return;
+  if (z && Array.isArray(z.p) && z.p.length < 400) {
+    const id = o.peer + z.id; let m = trazos.find(t => t.id === id);
+    if (!m && remoto.id !== id) { m = { id, de: otroLado(yo), p: [], n0: ahora() }; remoto.id = id; trazos.push(m) }
+    if (m) {
+      const antes = m.p.length; m.p = []; for (let i = 0; i + 1 < z.p.length; i += 2) m.p.push([entre(+z.p[i] || 0, -60, 450), entre(+z.p[i + 1] || 0, -120, 860)]);
+      if (m.p.length > antes) { chispas(m, 2); roza(m) }
+      if (z.fin && !m.fin) m.fin = ahora();
+      if (z.ok && !m.ok) { m.ok = ahora(); m.meta = Math.min(E.prog, 2) }
+    }
+  }
+  if ((+s.mitad || 0) > remoto.mitad) { remoto.mitad = +s.mitad; if (E.prog === 2) { mitad[otroLado(yo)] = ahora(); juntos() } }
+  if (prog > E.prog) avanza(prog);
+}
+
+// ── El dedo ──────────────────────────────────────────────────────────────────────────────────
+const lienzo = $('tela'); let vista = { x: 0, y: 0, s: 1 };
+const punto = e => { const r = lienzo.getBoundingClientRect(); return [(e.clientX - r.left - vista.x) / vista.s, (e.clientY - r.top - vista.y) / vista.s] };
+lienzo.addEventListener('pointerdown', e => {
+  if (!modo || miTrazo) return; e.preventDefault(); try { lienzo.setPointerCapture(e.pointerId) } catch (x) {}
+  trazos = trazos.filter(z => z.de !== yo || z.ok);
+  miTrazo = { id: ++idTrazo, de: yo, p: [punto(e)], dedo: e.pointerId, n0: ahora() }; trazos.push(miTrazo); cuenta();
+});
+lienzo.addEventListener('pointermove', e => {
+  if (!miTrazo || miTrazo.dedo !== e.pointerId) return;
+  for (const c of (e.getCoalescedEvents ? e.getCoalescedEvents() : [e]).concat(e)) { const q = punto(c), u = miTrazo.p[miTrazo.p.length - 1]; if (Math.hypot(q[0] - u[0], q[1] - u[1]) > 3.2) miTrazo.p.push(q) }
+  chispas(miTrazo, 1); roza(miTrazo); cuenta();
+});
+const suelta = e => { if (!miTrazo || miTrazo.dedo !== e.pointerId) return; const z = miTrazo; miTrazo = null; acaba(z); cuenta(); if (modo === 'uno' && z.ok) setTimeout(() => { if (E.prog <= 3) gira() }, 260) };
+lienzo.addEventListener('pointerup', suelta); lienzo.addEventListener('pointercancel', suelta);
+document.addEventListener('contextmenu', e => e.preventDefault());
+
+function gira() {
+  if ($('marco').classList.contains('gira')) return;
+  $('marco').classList.add('gira'); suena('tela'); $('vuelta').disabled = true;
+  setTimeout(() => { yo = otroLado(yo); dicho = ''; di() }, 360);
+  setTimeout(() => { $('marco').classList.remove('gira'); $('vuelta').disabled = false }, 740);
+}
+$('vuelta').onclick = gira;
+$('otra').onclick = () => { reinicia(E.ep + 1); cuenta(); suena('tela') };
+function entra(m) {
+  modo = m; desde = Date.now(); E.tProg = ahora(); sonido(); $('intro').classList.add('fuera'); $('pie').hidden = false; $('vuelta').hidden = m !== 'uno';
+  if (m === 'uno') yo = 'hoy'; else { if (sala) { const o = sala.peers().find(p => !p.sameTab && p.presence.lado); if (o) yo = otroLado(o.presence.lado); cuenta(); oye({ peers: sala.peers() }) } }
+  di();
+}
+$('dos').onclick = () => {
+  if (SERVIDOR && !sala) { codigo = Array.from(crypto.getRandomValues(new Uint8Array(8)), n => 'abcdefghjkmnpqrstuvwxyz23456789'[n % 31]).join(''); history.replaceState(null, '', '#' + codigo); conecta(); manda(); entra('dos'); $('mandar').hidden = false; return }
+  if (!sala) { $('aviso').textContent = buscando ? 'Buscando el otro lado. Prueba en unos segundos.' : 'Aquí no hay conexión: hay que entrar en Claude y con invitación. El enlace público no conecta.'; return }
+  if (new Set(sala.peers().filter(p => !p.sameTab).map(p => p.presence.lado).filter(Boolean)).size > 1) { $('aviso').textContent = 'En esta tela ya hay dos personas.'; return }
+  entra('dos'); if (codigo && !hayOtro) $('mandar').hidden = false;
+};
+async function manda() {                          // WhatsApp o lo que tenga el teléfono; si no se puede, se copia
+  const url = location.origin + location.pathname + '#' + codigo;
+  try { if (navigator.share) { await navigator.share({ title: 'Al otro lado de la tela', text: 'Te espero al otro lado de la tela.', url }); return } await navigator.clipboard.writeText(url); $('mandar').textContent = 'Enlace copiado'; setTimeout(() => { $('mandar').textContent = 'Mandar el enlace' }, 2400) } catch (e) {}
+}
+$('mandar').onclick = manda;
+$('uno').onclick = () => entra('uno');
+function conecta() { sala = salaPropia(codigo); buscando = false; sala.onPeers(oye) }
+if (SERVIDOR) {                                   // en la web, cada pareja tiene su tela: el código va en el enlace
+  const h = location.hash.slice(1); if (/^[a-z0-9]{6,12}$/.test(h)) { codigo = h; conecta() } else $('dos').textContent = 'Invitar a otra persona';
+  addEventListener('hashchange', () => location.reload());
+} else (async () => {
+  try { sala = window.claude && window.claude.use ? await window.claude.use('room') : null } catch (e) { sala = null }
+  buscando = false; if (sala) sala.onPeers(oye, () => { sala = null; hayOtro = false; di() });
+})();
+// La misma forma que la sala de Claude (peers, onPeers, presence), sobre los mensajes en directo de Supabase.
+// Se manda siempre el estado entero, como mucho 12 veces por segundo, y nada se guarda en el servidor.
+function salaPropia(cod) {
+  const peer = Array.from(crypto.getRandomValues(new Uint8Array(8)), n => n.toString(16).padStart(2, '0')).join(''), T = 'realtime:tela-' + cod, P = new Map();
+  let w = null, dentro = false, ref = 0, jr = '', mia = {}, oyente = null, espera = 0, ultimo = 0, cita = 0, latido = 0;
+  const lista = () => [{ peer, sameTab: true, kind: 'viewer', presence: mia, updatedAt: 0 }, ...P.values()], di = () => oyente && oyente({ peers: lista() });
+  const pon = (topic, event, payload) => { if (w && w.readyState === 1) w.send(JSON.stringify({ topic, event, payload, ref: String(++ref), join_ref: jr })) };
+  const envia = extra => { clearTimeout(cita); cita = 0; if (!dentro) return; ultimo = performance.now(); pon(T, 'broadcast', { type: 'broadcast', event: 'e', payload: { peer, p: mia, ...extra } }) };
+  function abre() {
+    if (w && w.readyState < 2) return; dentro = false; const yo = w = new WebSocket(SERVIDOR.url + '?vsn=1.0.0&apikey=' + SERVIDOR.clave);
+    w.onopen = () => { jr = String(ref + 1); pon(T, 'phx_join', { config: { broadcast: { self: false, ack: false }, presence: { key: '' }, postgres_changes: [], private: false } }) };
+    w.onmessage = e => {
+      let m; try { m = JSON.parse(e.data) } catch (x) { return }
+      if (m.topic !== T) return;
+      if (m.event === 'phx_reply' && m.ref === jr) { if (m.payload && m.payload.status === 'ok') { dentro = true; espera = 0; envia({ hola: 1 }) } else yo.close() }
+      else if (m.event === 'phx_error' || m.event === 'phx_close') yo.close();
+      else if (m.event === 'broadcast') {
+        const d = m.payload && m.payload.payload; if (!d || typeof d.peer !== 'string' || d.peer === peer || !d.p || typeof d.p !== 'object') return;
+        if (d.adios) P.delete(d.peer); else if (P.has(d.peer) || P.size < 6) P.set(d.peer, { peer: d.peer, sameTab: false, kind: 'viewer', presence: d.p, updatedAt: Date.now() });
+        if (d.hola) envia(); di();
+      }
+    };
+    w.onclose = () => { if (yo !== w) return; dentro = false; espera = Math.min(8000, espera * 2 || 500); setTimeout(abre, espera) };
+  }
+  setInterval(() => { if (dentro && performance.now() - ultimo > 1900) envia(); if (++latido % 10 === 0) pon('phoenix', 'heartbeat', {}); let c = 0; for (const [k, v] of P) if (Date.now() - v.updatedAt > 7000) { P.delete(k); c = 1 } if (c) di() }, 2000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { abre(); envia({ hola: 1 }) } });
+  addEventListener('pagehide', () => envia({ adios: 1 })); addEventListener('pageshow', e => { if (e.persisted) { abre(); envia({ hola: 1 }) } });
+  abre();
+  return { peers: lista, onPeers: f => { oyente = f; setTimeout(di, 0) }, presence: async p => { mia = { ...mia, ...p }; if (!cita) cita = setTimeout(envia, Math.max(0, 80 - (performance.now() - ultimo))) } };
+}
+
+// ── El sonido: solo lo que pasa ──────────────────────────────────────────────────────────────
+let ac = null, ruidoB = null, roce = null;
+function sonido() {
+  if (ac) return; const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
+  ac = new C(); ruidoB = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate); const d = ruidoB.getChannelData(0); let b = 0;
+  for (let i = 0; i < d.length; i++) { b = .82 * b + .18 * (Math.random() * 2 - 1); d[i] = b * 2 }
+  const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = ruidoB; s.loop = true; f.type = 'bandpass'; f.frequency.value = 1500; f.Q.value = .8; g.gain.value = 0; s.connect(f).connect(g).connect(ac.destination); s.start(); roce = { f, g };
+}
+function roza(z) {
+  if (!roce) return; const n = z.p.length; if (n < 2) return;
+  const v = Math.hypot(z.p[n - 1][0] - z.p[n - 2][0], z.p[n - 1][1] - z.p[n - 2][1]), t = ac.currentTime;
+  roce.f.frequency.setTargetAtTime(900 + Math.min(v, 30) * 70, t, .04); roce.g.gain.setTargetAtTime(Math.min(.16, .03 + v * .006), t, .03); roce.g.gain.setTargetAtTime(0, t + .09, .08);
+}
+function soplo(t, dura, de, a, vol, q) {
+  const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = ruidoB; s.loop = true; f.type = 'bandpass'; f.Q.value = q || .9;
+  f.frequency.setValueAtTime(de, t); f.frequency.exponentialRampToValueAtTime(a, t + dura); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + dura * .22); g.gain.exponentialRampToValueAtTime(.0001, t + dura);
+  s.connect(f).connect(g).connect(ac.destination); s.start(t, Math.random()); s.stop(t + dura + .05);
+}
+function suena(q) {
+  if (!ac) return; const t = ac.currentTime;
+  if (q === 'prende') { soplo(t, .9, 240, 1500, .5); const o = ac.createOscillator(), g = ac.createGain(); o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(52, t + .4); g.gain.setValueAtTime(.22, t); g.gain.exponentialRampToValueAtTime(.0001, t + .5); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .55); for (let i = 0; i < 9; i++) soplo(t + .2 + Math.random() * 1.1, .035, 3200, 4200, .12, 3) }
+  if (q === 'apaga') { soplo(t, .4, 1300, 260, .2) }
+  if (q === 'tela') { soplo(t, .34, 300, 1100, .4); soplo(t + .3, .36, 900, 240, .32) }
+  if (q === 'roce2') soplo(t, .5, 500, 1200, .14);
+  if (q === 'abre') { soplo(t, 2.2, 180, 1300, .5); soplo(t + .5, 2.4, 120, 520, .4) }
+}
+const vibra = p => { try { navigator.vibrate && navigator.vibrate(p) } catch (e) {} };
+
+// ── Lo que hay detrás de la tela: recortes, pintados una vez por cada lado ───────────────────
+const MX = 130, MY = 140, TW = 650, TH = 1000;                     // margen: la sombra crece y se sale del dibujo
+function azar(s) { return () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 } }
+function hoja(w, h, k) { const c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k); const g = c.getContext('2d'); g.scale(k, k); g.fillStyle = g.strokeStyle = '#fff'; g.lineCap = g.lineJoin = 'round'; return g }
+function difumina(g, r) {                                           // desenfoque a mano: Safari no tiene ctx.filter
+  const o = g.canvas, c = document.createElement('canvas'); c.width = o.width; c.height = o.height; const d = c.getContext('2d'); d.globalCompositeOperation = 'lighter';
+  const n = 28; d.globalAlpha = 1 / n; for (let i = 0; i < n; i++) { const a = i * 2.39996, q = r * Math.sqrt((i + .5) / n); d.drawImage(o, Math.cos(a) * q, Math.sin(a) * q) } return c;
+}
+function huso(g, x1, y1, r1, x2, y2, r2) { const a = Math.atan2(y2 - y1, x2 - x1) + Math.PI / 2, c = Math.cos(a), s = Math.sin(a); g.beginPath(); g.moveTo(x1 + c * r1, y1 + s * r1); g.lineTo(x2 + c * r2, y2 + s * r2); g.lineTo(x2 - c * r2, y2 - s * r2); g.lineTo(x1 - c * r1, y1 - s * r1); g.fill(); g.beginPath(); g.arc(x1, y1, r1, 0, 7); g.fill(); g.beginPath(); g.arc(x2, y2, r2, 0, 7); g.fill() }
+function hojita(g, x, y, a, l) { g.save(); g.translate(x, y); g.rotate(a); g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(l * .5, -l * .34, l, 0); g.quadraticCurveTo(l * .5, l * .34, 0, 0); g.fill(); g.restore() }
+function rama(g, r, x, y, a, l, w, n, hojas) {
+  const pasos = 5; let px = x, py = y, b = a; const tuerce = (r() - .5) * .5;
+  for (let i = 0; i < pasos; i++) { const nx = px + Math.cos(b) * l / pasos, ny = py + Math.sin(b) * l / pasos; huso(g, px, py, w * (1 - i * .07), nx, ny, w * (1 - (i + 1) * .07)); px = nx; py = ny; b += tuerce / pasos + (r() - .5) * .12;
+    if (n < 3 && r() < .75) hojita(g, px, py, b + (r() - .5) * 2.4, hojas * (.7 + r() * .6)) }
+  if (n <= 0) { for (let i = 0; i < 4; i++) hojita(g, px, py, b + (i - 1.5) * .7 + (r() - .5) * .4, hojas * (.8 + r() * .6)); return }
+  const k = n > 4 ? 2 : 2 + (r() < .45 ? 1 : 0);
+  for (let i = 0; i < k; i++) rama(g, r, px, py, b + (i - (k - 1) / 2) * (.62 + r() * .3) + (r() - .5) * .25, l * (.68 + r() * .16), w * .64, n - 1, hojas);
+}
+function silla(g, x, rota) {
+  g.lineWidth = 5.5; const t = (...p) => { g.beginPath(); g.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 4) g.quadraticCurveTo(p[i], p[i + 1], p[i + 2], p[i + 3]); g.stroke() };
+  g.save(); g.translate(x, SUELO); if (rota) { g.rotate(.075); g.translate(0, 3) }
+  g.beginPath(); g.ellipse(0, -84, 40, 8, 0, 0, 7); g.fill();
+  t(-30, -82, -33, -40, -40, 2); if (!rota) t(30, -82, 32, -40, 38, 2); else t(30, -82, 31, -58, 35, -34);
+  t(-20, -80, -20, -40, -24, -6); t(21, -80, 21, -40, 25, -6); g.lineWidth = 3; t(-34, -34, 0, -46, 34, -34); g.lineWidth = 6;
+  g.beginPath(); g.moveTo(-31, -84); g.bezierCurveTo(-40, -150, -34, -190, 0, -192); g.bezierCurveTo(34, -190, 40, -150, 31, -84); g.stroke();
+  g.lineWidth = 4; g.beginPath(); g.moveTo(-17, -86); g.bezierCurveTo(-22, -140, -18, -166, 0, -168); if (!rota) g.bezierCurveTo(18, -166, 22, -140, 17, -86); g.stroke(); g.restore();
+}
+function jarra(g, x, y, k, rota) {
+  g.save(); g.translate(x, y); g.scale(k, k); if (rota) g.rotate(1.35);
+  g.beginPath(); g.moveTo(-10, 0); g.bezierCurveTo(-24, -14, -22, -34, -9, -44); g.lineTo(-11, -56); if (rota) { g.lineTo(-3, -47); g.lineTo(2, -57); g.lineTo(6, -46) } else { g.lineTo(-15, -61); g.lineTo(11, -58) } g.lineTo(9, -44); g.bezierCurveTo(22, -34, 24, -14, 10, 0); g.fill();
+  g.lineWidth = 4; g.beginPath(); g.moveTo(10, -52); g.bezierCurveTo(30, -54, 30, -26, 18, -20); g.stroke(); g.restore();
+}
+function patio(lado) {
+  const hoy = lado === 'hoy', cerca = hoja(TW, TH, 1.25), lejos = hoja(TW, TH, .8); let r = azar(11);
+  for (const g of [cerca, lejos]) g.translate(MX, MY);
+  // lejos: la casa de enfrente, la misma en los dos lados
+  let g = lejos; g.globalAlpha = .8; g.beginPath(); g.moveTo(262, 900); g.lineTo(262, 392); g.lineTo(250, 394); g.lineTo(322, 330); g.lineTo(322, 296); g.lineTo(344, 296); g.lineTo(344, 338); g.lineTo(416, 372); g.lineTo(540, 372); g.lineTo(540, 900); g.fill(); g.globalAlpha = 1;
+  g.globalCompositeOperation = 'destination-out'; g.fillRect(296, 420, 30, 44); if (!hoy) g.fillRect(352, 420, 30, 44); g.globalCompositeOperation = 'source-over'; g.fillRect(309.5, 420, 3, 44); g.fillRect(296, 440, 30, 3); if (!hoy) { g.fillRect(365.5, 420, 3, 44); g.fillRect(352, 440, 30, 3) }
+  if (hoy) { g.lineWidth = 2.6; g.beginPath(); g.moveTo(390, 366); g.lineTo(390, 292); g.moveTo(372, 300); g.lineTo(408, 300); g.moveTo(377, 311); g.lineTo(403, 311); g.moveTo(381, 322); g.lineTo(399, 322); g.stroke() }
+  g.fillRect(-MX, 588, TW, 300);
+  // el árbol: el mismo, en el mismo sitio
+  if (hoy) {
+    r = azar(29); g = lejos; huso(g, 40, 640, 34, 50, 470, 23); huso(g, 50, 470, 23, 66, 330, 19); huso(g, 6, 640, 14, 40, 560, 20); huso(g, 84, 640, 12, 50, 560, 18);
+    rama(g, r, 66, 332, -1.9, 104, 13, 5, 11); rama(g, r, 64, 338, -1.08, 112, 12, 5, 11); rama(g, r, 54, 420, -2.6, 84, 8, 4, 11); rama(g, r, 66, 350, -.5, 92, 8, 4, 11);
+    g = cerca; g.lineWidth = 1.7; g.beginPath(); g.moveTo(104, -120); g.quadraticCurveTo(105, 200, 101, 506); g.moveTo(156, -120); g.quadraticCurveTo(155, 200, 159, 521); g.stroke(); g.save(); g.translate(130, 514); g.rotate(.25); g.fillRect(-35, -3.5, 70, 7); g.restore();
+  } else {
+    r = azar(5); g = cerca; huso(g, 62, 620, 3.4, 60, 520, 2.6); g.fillRect(70, 486, 5, 130); g.lineWidth = 2; for (const y of [540, 547]) { g.beginPath(); g.moveTo(57, y); g.lineTo(76, y - 3); g.stroke() }
+    rama(g, r, 60, 520, -1.7, 34, 2.2, 2, 13); rama(g, r, 60, 512, -.9, 28, 1.8, 1, 12); rama(g, r, 60, 516, -2.4, 26, 1.8, 1, 12);
+  }
+  // cerca: la silla, la jarra y el suelo
+  g = cerca; silla(g, 312, hoy); if (hoy) jarra(g, 262, SUELO + 3, .9, true); else jarra(g, 314, SUELO - 88, .9, false);
+  g.beginPath(); g.moveTo(-MX, 900); g.lineTo(-MX, SUELO); for (let x = -MX; x <= 540; x += 18) g.lineTo(x, SUELO + Math.sin(x * .05) * 2 + r() * 3); g.lineTo(540, 900); g.fill();
+  r = azar(77); const n = hoy ? 210 : 60, alto = hoy ? 40 : 13; for (let i = 0; i < n; i++) { const x = -MX + r() * TW, h = alto * (.35 + r() * .9) * (Math.abs(x - 195) < 70 ? .55 : 1), v = (r() - .5) * h * .8; g.beginPath(); g.moveTo(x - 1.7, SUELO + 5); g.quadraticCurveTo(x, SUELO - h * .6, x + v, SUELO - h); g.quadraticCurveTo(x + 2, SUELO - h * .5, x + 2, SUELO + 5); g.fill() }
+  // en pantallas anchas el dibujo se acaba: por la izquierda se deshace en vez de cortarse
+  for (const [q, y] of [[cerca, SUELO - 46], [lejos, 586]]) { q.globalCompositeOperation = 'destination-out'; const d = q.createLinearGradient(-MX + 6, 0, -MX + 74, 0); d.addColorStop(0, '#000'); d.addColorStop(1, 'rgba(0,0,0,0)'); q.fillStyle = d; q.fillRect(-MX, -MY, 80, MY + y) }
+  return { cerca: difumina(cerca, 1.1), lejos: difumina(lejos, 3.4) };
+}
+const FL = 256;                                                     // cada farol, 256 px: R sombra, G signo, B papel encendido
+function faroles() {
+  const c = document.createElement('canvas'); c.width = FL * 3; c.height = FL; const F = c.getContext('2d'), pinta = (canal, hace) => { const h = hoja(FL * 3, FL, 1); hace(h); h.globalCompositeOperation = 'source-in'; h.fillStyle = canal; h.fillRect(0, 0, FL * 3, FL); F.globalCompositeOperation = 'lighter'; F.drawImage(h.canvas, 0, 0) };
+  const cuerpo = (g, i) => { g.beginPath(); const cx = i * FL + 128; g.moveTo(cx - 34, 30); if (i === 0) { g.bezierCurveTo(cx - 128, 50, cx - 128, 206, cx - 34, 226); g.lineTo(cx + 34, 226); g.bezierCurveTo(cx + 128, 206, cx + 128, 50, cx + 34, 30) } else if (i === 1) { g.lineTo(cx - 88, 76); g.lineTo(cx - 88, 180); g.lineTo(cx - 34, 226); g.lineTo(cx + 34, 226); g.lineTo(cx + 88, 180); g.lineTo(cx + 88, 76); g.lineTo(cx + 34, 30) } else { g.bezierCurveTo(cx - 118, 62, cx - 112, 120, cx - 78, 166); g.quadraticCurveTo(cx - 54, 200, cx - 34, 226); g.lineTo(cx + 34, 226); g.quadraticCurveTo(cx + 54, 200, cx + 78, 166); g.bezierCurveTo(cx + 112, 120, cx + 118, 62, cx + 34, 30) } g.closePath() };
+  pinta('#f00', g => { for (let i = 0; i < 3; i++) { const cx = i * FL + 128; cuerpo(g, i); g.fill(); g.fillRect(cx - 38, 20, 76, 12); g.fillRect(cx - 38, 224, 76, 9); for (let k = -2; k <= 2; k++) { g.lineWidth = 2; g.beginPath(); g.moveTo(cx + k * 5, 232); g.quadraticCurveTo(cx + k * 7, 242, cx + k * 6, 253); g.stroke() } } });
+  pinta('#00f', g => { for (let i = 0; i < 3; i++) { const cx = i * FL + 128, d = g.createRadialGradient(cx, 138, 8, cx, 128, 118); d.addColorStop(0, 'rgba(255,255,255,1)'); d.addColorStop(.55, 'rgba(255,255,255,.72)'); d.addColorStop(1, 'rgba(255,255,255,.34)'); g.save(); cuerpo(g, i); g.clip(); g.fillStyle = d; g.fillRect(i * FL, 0, FL, FL); g.globalCompositeOperation = 'destination-out'; g.globalAlpha = .42; g.lineWidth = 1.6; for (let y = 44; y < 226; y += 15) { g.beginPath(); g.moveTo(cx - 110, y); g.quadraticCurveTo(cx, y + (y - 128) * .1 + 6, cx + 110, y); g.stroke() } g.restore() } });
+  pinta('#0f0', g => { for (let i = 0; i < 3; i++) for (const [x, y] of reparte(SIGNOS[i], 25)) { g.beginPath(); g.arc(i * FL + 128 + x * 62, 128 + y * 66, 4.1, 0, 7); g.fill() } });
+  return c;
+}
+function mano() {                                                   // la mano que lleva la luz: nítida en la yema, borrosa hacia el brazo
+  const G = [hoja(300, 640, .8), hoja(300, 640, .8), hoja(300, 640, .8)], [a, b, c] = G;
+  huso(a, 96, 24, 13, 108, 92, 17.5); huso(a, 108, 92, 17.5, 126, 176, 22);
+  b.beginPath(); b.moveTo(106, 168); b.bezierCurveTo(140, 140, 236, 172, 252, 236); b.bezierCurveTo(262, 300, 246, 352, 214, 402); b.lineTo(132, 402); b.bezierCurveTo(98, 340, 92, 250, 106, 168); b.fill();
+  huso(b, 158, 168, 21, 166, 226, 22); huso(b, 196, 186, 20, 200, 240, 21); huso(b, 230, 214, 17, 228, 262, 19); huso(b, 140, 344, 27, 100, 292, 19); huso(b, 100, 292, 19, 78, 238, 13);
+  huso(c, 172, 380, 42, 186, 520, 46); huso(c, 178, 470, 60, 196, 700, 74);
+  const s = hoja(300, 640, .8); s.setTransform(1, 0, 0, 1, 0, 0); s.drawImage(difumina(c, 13), 0, 0); s.drawImage(difumina(b, 5), 0, 0); s.drawImage(difumina(a, 1.4), 0, 0);
+  // se deshace hacia abajo
+  s.globalCompositeOperation = 'destination-out'; const d = s.createLinearGradient(0, 200, 0, 512); d.addColorStop(0, 'rgba(0,0,0,0)'); d.addColorStop(1, 'rgba(0,0,0,.72)'); s.fillStyle = d; s.fillRect(0, 0, 300, 640); return s.canvas;
+}
+function hilo() {                                                   // el lino: hilos desiguales en las dos direcciones
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), I = g.createImageData(256, 256), r = azar(3), X = [], Y = []; for (let i = 0; i < 256; i++) { X.push(r()); Y.push(r()) }
+  for (let y = 0; y < 256; y++) for (let x = 0; x < 256; x++) { const sobre = (x + y) & 1, v = 150 + (sobre ? X[x] : Y[y]) * 78 + (r() - .5) * 26 + (X[x] > .93 ? 18 : 0) + (Y[y] > .93 ? 18 : 0), k = (y * 256 + x) * 4; I.data[k] = I.data[k + 1] = I.data[k + 2] = v; I.data[k + 3] = 255 }
+  g.putImageData(I, 0, 0); return c;
+}
+
+// ── La tela ──────────────────────────────────────────────────────────────────────────────────
+const VERT = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+const FRAG = `precision highp float;
+uniform vec2 uRes,uLamp;uniform vec3 uVista,c0,c1,c2,c3,uOtra,uMia,uToque;uniform float uT,uLuz,uAlba;uniform vec4 uF[3];uniform vec2 uG[3];uniform vec4 uMano;
+uniform sampler2D tCerca,tLejos,tHilo,tRastro,tFarol,tMano;
+float h(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
+// Los pliegues son senos y no ruido por celdas: en algún teléfono el ruido salta de una celda a otra y deja rayas.
+float pliegue(vec2 p){return .5+.21*sin(p.x*.031+1.9*sin(p.x*.0113+uT*.11)+p.y*.0016+uT*.07)+.14*sin(p.x*.067+2.3*sin(p.x*.019-uT*.09)+.6*sin(p.y*.006+uT*.13))+.045*sin(p.x*.127+1.7*sin(p.x*.041+uT*.05)-p.y*.0021)+.07*sin(p.x*.0149-uT*.05+p.y*.003);}
+vec2 E(vec2 p){return (p+vec2(130.,140.))/vec2(650.,1000.);}
+void main(){
+  vec2 px=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y),p=(px-uVista.xy)/uVista.z;
+  float pl=pliegue(p),dx=pliegue(p+vec2(7.,0.))-pl;
+  vec2 q=p+vec2(dx*22.,(pl-.5)*5.),d=q-uLamp;float r=length(d*vec2(1.,.84));
+  float luz=uLuz*(.95*exp(-r*r/13000.)+.68*exp(-r*r/90000.)+.13)+uAlba*.16;
+  float s=max(texture2D(tCerca,E(uLamp+d/1.055)).r*.97,texture2D(tLejos,E(uLamp+d/1.17)).r*.66);
+  if(uMano.z>.01){vec2 m=(q-uMano.xy)/uMano.w;m=vec2(m.x+96.,m.y+16.)/vec2(300.,640.);if(m.x>0.&&m.x<1.&&m.y>0.&&m.y<1.)s=max(s,texture2D(tMano,m).a*.93*uMano.z);}
+  float em=0.,cl=0.,pa=0.,ha=0.;
+  for(int i=0;i<3;i++){float ve=uG[i].y;if(ve<.01)continue;vec2 v=q-uF[i].xy;float a=uG[i].x,k=abs(uF[i].z),l=uF[i].w;v=vec2(v.x*cos(a)+v.y*sin(a),-v.x*sin(a)+v.y*cos(a))/k;v.x*=sign(uF[i].z);
+    float cuerda=(1.-smoothstep(.5,1.3,abs(v.x)*k))*step(v.y,-100.);s=max(s,cuerda*.8*ve);
+    vec2 u=v/232.+.5;float D=length(v*vec2(1.,.92));ha+=ve*l*(.5*exp(-D*D/21000.)+.2*exp(-D*D*k*k/60000.));
+    if(u.x>0.&&u.x<1.&&u.y>0.&&u.y<1.){vec4 f=texture2D(tFarol,vec2((u.x+float(i))/3.,u.y));s=mix(s,max(s,f.r*.965),ve*(1.-l*.9));float b=f.r*ve*min(l,1.);cl=max(cl,b);pa=max(pa,f.b*b*l);float g=smoothstep(.25,.7,f.g);s*=1.-g*ve;em+=g*ve*(1.-min(l,1.));pa+=g*b*.5;}}
+  float hi=texture2D(tHilo,p*1.25/256.).r;hi=.7+.46*hi;
+  float L=(luz*(1.-s*.95)+em)*(.8+.42*pl)*(1.+dx*1.9)*hi;
+  vec3 c=mix(c0,c1,smoothstep(0.,.34,L));c=mix(c,c2,smoothstep(.26,.84,L));c=mix(c,c3,smoothstep(.74,1.5,L));
+  c+=uOtra*ha*(.55+.45*hi)*(1.-.45*s);
+  c=mix(c,(uOtra*(.16+.92*pa)+vec3(1.,.93,.8)*pow(pa,2.6)*.42)*(.72+.34*hi),cl*.94);
+  vec2 ru=(p+vec2(30.,90.))/vec2(450.,900.);
+  if(ru.x>0.&&ru.x<1.&&ru.y>0.&&ru.y<1.){vec3 t=texture2D(tRastro,ru+vec2(dx*.03,0.)).rgb;float w=.34+.72*hi*hi;vec3 lu=uOtra*t.r*(1.-.2*s)+uMia*t.g;c+=lu*1.25*w+(vec3(1.,.95,.86)*.55+lu*.6)*t.b*(.45+.6*hi);}
+  float T=length(p-uToque.xy);c+=(uOtra*.55+uMia*.55)*uToque.z*(exp(-T*T/2200.)*.75+exp(-T*T/30000.)*.22);
+  vec2 e=px/uRes-.5;c*=1.-dot(e,e)*.75;c+=(h(px+fract(uT)*61.)-.5)*.022;
+  vec3 y=max(c-.7,0.);c=min(c,.7)+.3*(1.-exp(-y/.42));   // lo muy claro se dobla en vez de quemarse
+  gl_FragColor=vec4(c,1.);}`;
+const gl = lienzo.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' });
+const U = {}, tex = {}, lados = {}; let prog;
+function sube(nombre, fuente, repite) {
+  const t = tex[nombre] || (tex[nombre] = gl.createTexture()); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, fuente);
+  const m = repite ? gl.REPEAT : gl.CLAMP_TO_EDGE; gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, m); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, m); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); return t;
+}
+function monta() {
+  const s = (t, c) => { const o = gl.createShader(t); gl.shaderSource(o, c); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(o)); return o };
+  prog = gl.createProgram(); gl.attachShader(prog, s(gl.VERTEX_SHADER, VERT)); gl.attachShader(prog, s(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(prog); gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); const a = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+  for (const n of ['uRes', 'uLamp', 'uVista', 'c0', 'c1', 'c2', 'c3', 'uOtra', 'uMia', 'uToque', 'uT', 'uLuz', 'uAlba', 'uMano', 'tCerca', 'tLejos', 'tHilo', 'tRastro', 'tFarol', 'tMano']) U[n] = gl.getUniformLocation(prog, n);
+  U.uF = gl.getUniformLocation(prog, 'uF[0]'); U.uG = gl.getUniformLocation(prog, 'uG[0]');
+  for (const l of ['hoy', 'antes']) { const q = patio(l); sube(l + 'C', q.cerca); sube(l + 'L', q.lejos) }
+  sube('hilo', hilo(), true); sube('farol', faroles()); sube('mano', mano());
+  ['tCerca', 'tLejos', 'tHilo', 'tRastro', 'tFarol', 'tMano'].forEach((n, i) => gl.uniform1i(U[n], i));
+}
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+const PIEL = {
+  antes: { c: ['#1a0814', '#7d2433', '#f0804e', '#ffe9bf'].map(rgb), luz: rgb('#ff9650') },
+  hoy: { c: ['#06121d', '#1b4b66', '#84c9c0', '#f3fcea'].map(rgb), luz: rgb('#7deee0') }
+};
+
+// ── El rastro de luz, las brasas y la polilla ────────────────────────────────────────────────
+const RK = .8, R = hoja(450, 900, RK);                              // R: la luz del otro · G: la mía · B: el centro blanco
+function chispas(z, n) { const q = z.p[z.p.length - 1]; for (let i = 0; i < n && brasas.length < 150; i++) brasas.push({ de: z.de, x: q[0] + (Math.random() - .5) * 10, y: q[1] + (Math.random() - .5) * 10, vx: (Math.random() - .5) * 34, vy: -12 - Math.random() * 30, n: ahora(), v: .7 + Math.random() * 1.1 }) }
+const ALA = SIGNOS[2];
+function linea(q, canal, f) {
+  if (q.length < 2) q = [q[0], [q[0][0] + .1, q[0][1]]]; const g = R; g.beginPath(); g.moveTo(q[0][0], q[0][1]);
+  for (let i = 1; i < q.length - 1; i++) g.quadraticCurveTo(q[i][0], q[i][1], (q[i][0] + q[i + 1][0]) / 2, (q[i][1] + q[i + 1][1]) / 2); g.lineTo(q[q.length - 1][0], q[q.length - 1][1]);
+  for (const [w, a] of [[58, .02], [48, .025], [39, .03], [31, .04], [24, .05], [18, .07], [13, .1], [9, .16], [6, .22]]) { g.lineWidth = w; g.strokeStyle = canal === 'r' ? `rgba(255,0,0,${a * f})` : `rgba(0,255,0,${a * f})`; g.stroke() }
+  for (const [w, a] of [[5, .22], [3.4, .4], [1.8, .5]]) { g.lineWidth = w; g.strokeStyle = `rgba(0,0,255,${a * f})`; g.stroke() }
+}
+function polilla(t, v) {                                            // cruza de un teléfono al otro: sale por el borde de uno y entra por el del otro
+  const u = t - 1.5; if (u < 0) return null;
+  const T = 4.6; if (u < T * .6) { const s = suave(u / (T * .6)); if (modo === 'uno' || v === 'antes') return { x: 195 + s * s * 300, y: 300 - Math.sin(s * 3) * 90 }; return { x: 195 - s * s * 300, y: 300 - Math.sin(s * 3) * 90, a: 1 - s } }
+  const w = (u - T * .6) / T, k = Math.floor(w), f = w - k, dir = k % 4 < 2 ? 1 : -1, aqui = modo === 'uno' || (k % 2 === 0 ? 'hoy' : 'antes') === v; if (!aqui) return null;
+  const x = -70 + f * 530; return { x: dir > 0 ? x : 390 - x, y: 250 + Math.sin(w * 5.1) * 120 + Math.sin(f * 9) * 26 };
+}
+function dibujaRastro(v, t, dt, pol) {
+  const g = R; g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, g.canvas.width, g.canvas.height); g.setTransform(RK, 0, 0, RK, 30 * RK, 90 * RK); g.globalCompositeOperation = 'lighter'; g.lineCap = g.lineJoin = 'round';
+  const X = (z, x) => z.de === v ? x : ANCHO - x;
+  trazos = trazos.filter(z => !(z.fin && t - z.fin > (z.ok ? (z.meta === 2 ? 42 : 3) : modo === 'uno' ? 9 : 4)) && !(z.meta === 2 && E.prog > 2 && t - E.tProg > 2.2));
+  for (const z of trazos) {
+    let q = z.p.map(a => [X(z, a[0]), a[1]]), f = 1; const c = z.de === v ? 'g' : 'r';
+    if (z.ok && z.meta < 2) {                                       // el trazo se recoge y entra en el farol
+      const m = VE[z.meta].includes(v) ? [195, 262] : hueco(z.meta, v), u = (t - z.ok) / .8; q = reparte(q, N).map((a, i) => { const s = suave(u * 1.5 - i / N * .5), k = Math.sin(s * Math.PI) * 34; return [mezcla(a[0], m[0], s) + k * Math.sin(i), mezcla(a[1], m[1], s) + k * Math.cos(i * 1.3)] }); f = 1 - suave((t - z.ok - .7) / .35);
+    } else if (z.ok) {                                              // el ala: late, espera a la otra y se junta con ella
+      f = .8 + .2 * Math.sin(t * 7); if (E.prog > 2) { const s = suave((t - E.tProg) / 1.2), m = z.de === v ? -1 : 1; let r = reparte(q, N); if (Math.abs(r[0][1] - r[N - 1][1]) > 6 && r[0][1] > r[N - 1][1]) r = r.reverse(); q = r.map((a, i) => [mezcla(a[0], 195 + m * (ALA[i][0] + .5) * 66, s), mezcla(a[1], 300 + ALA[i][1] * 66, s)]); f = 1 - suave((t - E.tProg - 1.3) / .5) }
+      else f *= 1 - suave((t - z.ok - (modo === 'uno' ? 38 : 8)) / 1);
+    } else if (z.fin) { const u = t - z.fin, h = modo === 'uno' && z.de !== v ? 7 : 1.7; f = 1 - suave((u - h) / 1.1); const cae = Math.max(0, u - h); if (cae) q = q.map((a, i) => [a[0] + Math.sin(i * 2.1) * cae * 9, a[1] + cae * cae * 26 * (1 + Math.sin(i * 1.7))]) }
+    if (f > .01) linea(q, c, f);
+    if (!z.fin) { const u = q[q.length - 1], d = g.createRadialGradient(u[0], u[1], 0, u[0], u[1], 46), k = c === 'r' ? '255,0,' : '0,255,'; d.addColorStop(0, `rgba(${k}255,.9)`); d.addColorStop(.16, `rgba(${k}90,.5)`); d.addColorStop(1, `rgba(${k}0,0)`); g.fillStyle = d; g.fillRect(u[0] - 46, u[1] - 46, 92, 92) }
+  }
+  for (let i = brasas.length - 1; i >= 0; i--) { const b = brasas[i], u = (t - b.n) / b.v; if (u > 1) { brasas.splice(i, 1); continue } b.x += b.vx * dt; b.y += b.vy * dt; b.vy += 46 * dt; b.vx += Math.sin(t * 5 + i) * 30 * dt; const a = (1 - u) * .9, x = b.de === v ? b.x : ANCHO - b.x; g.fillStyle = b.de === v ? `rgba(0,255,160,${a})` : `rgba(255,0,160,${a})`; g.beginPath(); g.arc(x, b.y, 1.5 * (1 - u * .5), 0, 7); g.fill() }
+  if (pol) {
+    const f = pol.a === undefined ? 1 : pol.a, bate = .34 + .66 * Math.abs(Math.sin(t * 9.5));
+    g.save(); g.translate(pol.x, pol.y); g.rotate(Math.sin(t * 2.3) * .24); g.globalAlpha = f;
+    for (const m of [-1, 1]) { const w = ALA.map(a => [m * (a[0] + .5) * 50 * bate, a[1] * 50 - Math.abs(a[0] + .5) * 12 * (1 - bate)]); g.beginPath(); w.forEach((a, i) => i ? g.lineTo(a[0], a[1]) : g.moveTo(a[0], a[1])); g.closePath(); g.fillStyle = m < 0 ? 'rgba(0,255,0,.34)' : 'rgba(255,0,0,.34)'; g.fill(); linea(w, m < 0 ? 'g' : 'r', .8); g.lineWidth = 1.1; g.strokeStyle = 'rgba(0,0,255,.5)'; for (const k of [9, 15, 32, 38]) { g.beginPath(); g.moveTo(m * 2, 0); g.quadraticCurveTo(w[k][0] * .5, w[k][1] * .3, w[k][0], w[k][1]); g.stroke() } }
+    g.lineWidth = 6; g.strokeStyle = 'rgba(120,120,255,.9)'; g.beginPath(); g.moveTo(0, -17); g.lineTo(0, 24); g.stroke(); g.lineWidth = 1.2; g.beginPath(); g.moveTo(-1, -18); g.quadraticCurveTo(-6, -34, -17, -38); g.moveTo(1, -18); g.quadraticCurveTo(6, -34, 17, -38); g.stroke(); g.restore();
+    if (Math.random() < .5) brasas.push({ de: Math.random() < .5 ? v : otroLado(v), x: Math.random() < 2 ? pol.x : 0, y: pol.y + 10, vx: (Math.random() - .5) * 20, vy: 0, n: t, v: 1.2 });
+  }
+}
+const hueco = (i, v) => { const x = [80, 310, 195][i]; return [v === 'hoy' ? x : ANCHO - x, i === 2 ? 98 : 116] };
+function ponFaroles(v, t) {
+  const F = [], G = [];
+  for (let i = 0; i < 3; i++) {
+    const ve = VE[i].includes(v), [hx, hy] = hueco(i, v); let x = 195, y = 262, k = 1, l = 0, a = Math.sin(t * .9 + i * 2) * .028, vis = 1;
+    if (i < E.prog) {
+      const u = t - E.tLuz[i]; l = suave(u / .5) * (1 + .5 * Math.exp(-entre(u, 0, 9) * 3) * Math.sin(u * 30) * (u > 0 ? 1 : 0)) * (.93 + .05 * Math.sin(t * 7 + i * 3) + .03 * Math.sin(t * 13.7 + i));
+      if (ve) { const s = suave((u - 1.1) / 1.5); x = mezcla(x, hx, s); y = mezcla(y, hy, s); k = mezcla(1, .34, s) } else { x = hx; y = hy; k = .34; vis = suave(u / .6) } a *= 1.6;
+    } else if (i === E.prog && ve && modo && (modo === 'uno' || hayOtro)) { const u = t - E.tProg - (i ? 2.4 : .6), s = entre(u / 1.7, 0, 1), e = s >= 1 ? 1 : 1 - Math.pow(2, -9 * s) * Math.cos(s * 9); y = mezcla(-190, 262, e); a += Math.exp(-Math.max(u, 0) * .9) * Math.sin(u * 3.2) * .13; vis = u > 0 ? 1 : 0 } else vis = 0;
+    F.push(x, y, ve ? k : -k, l); G.push(a, vis);   // el farol del otro se ve por detrás: el signo, del revés
+  }
+  return [new Float32Array(F), new Float32Array(G)];
+}
+
+// ── Cada cuadro ──────────────────────────────────────────────────────────────────────────────
+let W = 0, H = 0, calidad = 1, lento = 0, ult = ahora(); const lamp = { x: 195, y: 250, luz: 0, mano: 0, mx: 195, my: 300, toque: 0, alba: 0 };
+function mide() { const w = innerWidth, h = innerHeight, dpr = Math.min(devicePixelRatio || 1, 2) * calidad; W = Math.round(w * dpr); H = Math.round(h * dpr); lienzo.width = W; lienzo.height = H; const s = Math.min(w / ANCHO, h / ALTO); vista = { x: (w - ANCHO * s) / 2, y: (h - ALTO * s) * .62, s, dpr } }
+addEventListener('resize', mide);
+function cuadro() {
+  requestAnimationFrame(cuadro); const t = ahora(), dt = Math.min(.05, t - ult), real = t - ult; ult = t; if (document.hidden) return;
+  // si el teléfono no llega, se dibuja con menos puntos
+  if (t - tInicio > 2) { lento = lento * .96 + (real > .03 ? .04 : 0); if (lento > .6 && calidad > .5) { calidad *= .8; lento = 0; mide() } }
+  const v = yo, tP = t - E.tProg, pol = E.prog >= 3 ? polilla(tP, v) : null;
+  const suyo = trazos.filter(z => z.de !== v && z.p.length && !z.ok && (!z.fin || (modo === 'uno' && t - z.fin < 6))).pop(), fin = suyo && suyo.p[suyo.p.length - 1];
+  let mx = 195 + Math.sin(t * .31) * 58, my = 240 + Math.cos(t * .23) * 34, ml = [.62, .72, .82, .5, .95][E.prog], k = 1.6;
+  if (!modo) { ml = .95; my = 210 } else if (modo === 'dos' && !hayOtro) ml = .42;
+  if (pol) { mx = pol.x; my = pol.y; ml = E.prog === 4 ? 1.05 : .95; k = 9 } if (fin) { mx = ANCHO - fin[0]; my = fin[1]; ml = 1.12; k = 10 }
+  const e = 1 - Math.exp(-dt * k); lamp.x = mezcla(lamp.x, mx, e); lamp.y = mezcla(lamp.y, my, e); lamp.luz = mezcla(lamp.luz, ml * (1 + .025 * Math.sin(t * 11) + .02 * Math.sin(t * 17.3)), 1 - Math.exp(-dt * 3));
+  lamp.alba = mezcla(lamp.alba, E.prog === 4 ? 1 : 0, 1 - Math.exp(-dt * .8));
+  if (fin) { const q = 1 - Math.exp(-dt * 16); if (lamp.mano < .05) { lamp.mx = mx; lamp.my = my } lamp.mx = mezcla(lamp.mx, mx, q); lamp.my = mezcla(lamp.my, my, q) } lamp.mano = mezcla(lamp.mano, fin && !suyo.fin ? 1 : 0, 1 - Math.exp(-dt * 7));
+  // los dos dedos se encuentran
+  let toque = 0; if (E.prog === 3 && tP > 9 && miTrazo) { const a = miTrazo.p[miTrazo.p.length - 1], d = modo === 'uno' ? 0 : fin && !suyo.fin ? Math.hypot(a[0] - (ANCHO - fin[0]), a[1] - fin[1]) : 999; toque = d < 60 ? 1 : d < 200 ? .3 * (1 - (d - 60) / 140) : 0; lamp.tx = a[0]; lamp.ty = a[1]; if (d < 60) { contacto += dt / 1.3; if (contacto > 1) avanza(4) } else contacto = Math.max(0, contacto - dt) }
+  lamp.toque = mezcla(lamp.toque, toque * (.5 + contacto), 1 - Math.exp(-dt * 6));
+  if (E.prog) di(); $('otra').hidden = !(E.prog === 4 && tP > 7);
+  dibujaRastro(v, t, dt, pol); const [F, G] = ponFaroles(v, t), piel = PIEL[v];
+  gl.viewport(0, 0, W, H); const pon = (i, x) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, x) };
+  gl.activeTexture(gl.TEXTURE3); sube('rastro', R.canvas); pon(0, tex[v + 'C']); pon(1, tex[v + 'L']); pon(2, tex.hilo); pon(3, tex.rastro); pon(4, tex.farol); pon(5, tex.mano);
+  gl.uniform2f(U.uRes, W, H); gl.uniform3f(U.uVista, vista.x * vista.dpr, vista.y * vista.dpr, vista.s * vista.dpr); gl.uniform2f(U.uLamp, lamp.x, lamp.y); gl.uniform1f(U.uT, t); gl.uniform1f(U.uLuz, lamp.luz); gl.uniform1f(U.uAlba, lamp.alba);
+  piel.c.forEach((c, i) => gl.uniform3fv(U['c' + i], c)); gl.uniform3fv(U.uMia, piel.luz); gl.uniform3fv(U.uOtra, PIEL[otroLado(v)].luz); gl.uniform3f(U.uToque, lamp.tx || 195, lamp.ty || 300, lamp.toque);
+  gl.uniform4fv(U.uF, F); gl.uniform2fv(U.uG, G); gl.uniform4f(U.uMano, lamp.mx, lamp.my, lamp.mano, .92); gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+if (!gl) $('aviso').textContent = 'Este teléfono no puede dibujar la tela.'; else { monta(); mide(); cuadro() }
+
+// Para el recorrido automático.
+window.TELA = { E, SIGNOS, UMBRAL, parecido, reparte, avanza, estado: () => ({ prog: E.prog, yo, hayOtro, modo, trazos: trazos.length, d: trazos.map(z => z.d) }) };
+}
+</script>
+</body>
+</html>
