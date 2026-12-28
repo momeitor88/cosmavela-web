@@ -52,7 +52,7 @@ h1{font-weight:400;font-size:clamp(36px,11.4vw,52px);line-height:1.04;color:#fff
 <div id="marco"><canvas id="tela" role="application" aria-label="Una tela con luz detrás. Se dibuja con el dedo."></canvas></div>
 <div id="pie" hidden><p id="voz" aria-live="polite"></p><span><button id="mandar" class="papel" hidden>Mandar el enlace</button><button id="sigue" class="papel" hidden>Continuar</button><button id="otra" class="papel" hidden>Empezar de nuevo</button><button id="sale" class="papel" hidden>Volver al Atlas</button><button id="vuelta" class="papel" hidden>Dar la vuelta</button></span></div>
 <button id="carta" hidden><span>Llevas años apareciendo en mi tela y nunca te he visto la cara.</span><span>Anoche di la vuelta a la casa para buscarte. Detrás no había nadie: ni silla, ni lámpara, ni tú.</span><span>No creo que estés lejos. Creo que estás después.</span><span>Si esto te llega, es que he sabido esperar. Tira de la tela conmigo.</span><em>Léela en voz alta y toca para guardarla.</em></button>
-<section id="intro">
+<section id="intro" class="fuera">
   <h1>Al otro lado de la tela</h1>
   <div><p id="aviso">Para dos teléfonos y dos personas que se oigan.</p>
   <button id="sigo" class="papel luz" hidden>Seguir donde lo dejasteis</button>
@@ -1158,7 +1158,9 @@ function cuadro() {
   piel.c.forEach((c, i) => gl.uniform3fv(U['c' + i], c)); gl.uniform3fv(U.uMia, piel.luz); gl.uniform3fv(U.uOtra, PIEL[otroLado(v)].luz); gl.uniform3f(U.uToque, lamp.tx || 195, lamp.ty || 300, lamp.toque);
   gl.uniform4fv(U.uF, F); gl.uniform2fv(U.uG, G); gl.uniform4f(U.uMano, lamp.mx, lamp.my, lamp.mano, .92); gl.drawArrays(gl.TRIANGLES, 0, 3);
 }
-if (!gl) { $('aviso').textContent = 'Este teléfono no puede dibujar la tela.'; $('dos').hidden = $('uno').hidden = $('sigo').hidden = true } else { monta(); mide(); cuadro() }
+let puede = !!gl; if (gl) try { monta(); mide(); cuadro() } catch (e) { puede = false; console.error(e) }
+if (!puede) { $('aviso').textContent = 'Este teléfono no puede dibujar la tela.'; $('dos').hidden = $('uno').hidden = $('sigo').hidden = true }
+$('intro').classList.remove('fuera');                               // hasta aquí no se ve nada: ni botones que aún no hacen nada ni una tela negra
 
 // Para el recorrido automático.
 window.TELA = { fondo: () => !!tex[yo + 'C' + E.sala], E, gira, M3, M4, M5, SITIOS, VASOS, FIGURAS, PASAN, BUENA, TARDA, CADA, giro4, ANOS, avisa: () => { cuenta(); di() }, COSAS, SIGNOS, UMBRAL, parecido, reparte, avanza, ir: irASala, balda, cuelga, espejo, CASA, estado: () => ({ sala: E.sala, prog: E.prog, mesas: { hoy: mesas.hoy.map(o => o.hueco), antes: mesas.antes.map(o => o.hueco) }, elegida, yo, hayOtro, modo, trazos: trazos.length, d: trazos.map(z => z.d) }) };
