@@ -25,5 +25,8 @@ window.COSMAVELA_WORLDS = {
       "detective": "Detective",
       "leyenda": "Leyenda"
     }
+  },
+  "al-otro-lado-de-la-tela": {
+    "title": "Al otro lado de la tela"
   }
 };

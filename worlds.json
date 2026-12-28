@@ -10,5 +10,8 @@
   "reina": {
     "title": "La reina de una noche",
     "tiers": { "curioso": "Curioso", "rastreador": "Rastreador", "detective": "Detective", "leyenda": "Leyenda" }
+  },
+  "al-otro-lado-de-la-tela": {
+    "title": "Al otro lado de la tela"
   }
 }
