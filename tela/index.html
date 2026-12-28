@@ -327,7 +327,8 @@ function aMedias() {
 }
 $('sale').onclick = () => APP && APP.postMessage('salir');
 if (SERVIDOR) {                                   // en la web, cada pareja tiene su tela: el código va en el enlace
-  const h = location.hash.slice(1); if (/^[a-z0-9]{6,12}$/.test(h)) { codigo = h; conecta() } else { $('dos').textContent = 'Invitar a otra persona'; const m = aMedias(); if (m) { $('sigo').hidden = false; if (!m.empezada) $('sigo').textContent = 'Volver a la misma tela'; $('dos').classList.remove('luz'); $('sigo').onclick = () => { codigo = m.c; history.replaceState(null, '', '#' + codigo); $('sigo').hidden = true; $('dos').textContent = 'Entrar con otra persona'; conecta(); $('dos').click() } }   // sin recargar: la página de la app no lo permite }
+  // volver a la tela a medias va sin recargar: dentro de la app, cambiar el código de la dirección no recarga nada
+  const h = location.hash.slice(1); if (/^[a-z0-9]{6,12}$/.test(h)) { codigo = h; conecta() } else { $('dos').textContent = 'Invitar a otra persona'; const m = aMedias(); if (m) { $('sigo').hidden = false; if (!m.empezada) $('sigo').textContent = 'Volver a la misma tela'; $('dos').classList.remove('luz'); $('sigo').onclick = () => { codigo = m.c; history.replaceState(null, '', '#' + codigo); $('sigo').hidden = true; $('dos').textContent = 'Entrar con otra persona'; conecta(); $('dos').click() } } }
   addEventListener('hashchange', () => location.reload());
 } else (async () => {
   try { sala = window.claude && window.claude.use ? await window.claude.use('room') : null } catch (e) { sala = null }
